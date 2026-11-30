@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>فوّق! لعبة تصحّيك في الشغل</title>
-<meta name="description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة، وقصة عن ضباب نعاس طالع من تكييف الشركة.">
+<meta name="description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
 <meta name="author" content="Deshret Games">
 <meta property="og:site_name" content="Deshret Games">
 <meta name="theme-color" content="#120b08">
 <meta name="color-scheme" content="dark light">
-<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="فوّق!"><meta property="og:description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة، وقصة عن ضباب نعاس طالع من تكييف الشركة.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="فوّق!"><meta property="og:description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1410'/%3E%3Cpath d='M18 34h28v6a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z' fill='%23f2a93b'/%3E%3Cpath d='M46 36h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23f2a93b' stroke-width='3'/%3E%3Cpath d='M26 12c-4 5 4 7 0 13M36 12c-4 5 4 7 0 13' fill='none' stroke='%23b06cff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* fonts: SIL Open Font License 1.1 (Lalezar, Readex Pro) */
@@ -28,19 +28,19 @@
 <style>#studioSplash{position:fixed;inset:0;z-index:99999;background:#14110F;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .6s ease}#studioSplash.out{opacity:0;pointer-events:none}#studioSplash .ss-in{display:flex;flex-direction:column;align-items:center;gap:10px;animation:ssIn 1s ease-out both}#studioSplash b{font-family:"Readex Pro",system-ui,sans-serif;font-weight:600;font-size:1.6rem;letter-spacing:.32em;color:#D9A441;margin-top:14px;padding-inline-start:.32em}#studioSplash small{font-family:"Readex Pro",system-ui,sans-serif;font-size:.85rem;letter-spacing:.6em;color:#C8372D;padding-inline-start:.6em}#studioSplash .pr{font-style:normal;font-family:"Readex Pro",system-ui,sans-serif;font-size:1rem;color:#e0c6ac;margin-top:22px;animation:ssIn .8s ease-out .9s both}@keyframes ssIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#studioSplash .ss-in{animation:none}}</style>
 <script>(function(){var s=document.getElementById('studioSplash');if(!s)return;var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove();},700);}s.addEventListener('click',go);setTimeout(go,3300);})();</script>
 <style>
-/* Layout: one-screen mobile-first arcade card over a living illustrated scene; sleep fog creeps from below */
+/* Layout: one-screen mobile-first arcade card over a living illustrated scene; a haze creeps from below on mistakes */
 :root{
   --bg:#120b08; --panel:#241812; --tile:#33231a; --line:#9c7c64; --fg:#fff8ee; --muted:#e0c6ac;
   --accent:#ffb83d; --on-accent:#2a1200; --sel:#43301f; --glow:#3a2618; --good:#4be38c; --bad:#ff6a5c; --fire:#ff7a1a; --gold:#ffd84a;
-  --red:#ff6a5c; --blue:#5eb4ff; --green:#4be38c; --yellow:#ffd84a; --fogc:140,110,210; --boss:#c58cff; --scene-op:.32;
+  --red:#ff6a5c; --blue:#5eb4ff; --green:#4be38c; --yellow:#ffd84a; --hazec:140,110,210; --boss:#c58cff; --scene-op:.32;
   --display:"Lalezar","Readex Pro",system-ui,sans-serif;
   --body:"Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;
-  --fog:0;
+  --haze:0;
   color-scheme:dark;
 --hpa:#a35cff;--on-bad:#2a0905;--on-gold:#2a1d00}
-:root[data-skin="milk"]{--bg:#efe2cf;--panel:#f8efe2;--tile:#eadcc8;--line:#8a6a50;--fg:#24150b;--muted:#5a4330;--accent:#8f4900;--on-accent:#fff6ea;--sel:#f3d9b8;--glow:#f7d9b0;--yellow:#7a5c00;--green:#127a3a;--good:#127a3a;--bad:#c0281c;--red:#c0281c;--blue:#0b5cb8;--gold:#8a6400;--fogc:110,80,170;--boss:#6a2bc4;--scene-op:.16;color-scheme:light;--hpa:#6a2bc4;--fire:#b4440a;--on-bad:#ffffff;--on-gold:#fff6e0}
-:root[data-skin="turk"]{--bg:#1e0f0c;--panel:#2e1612;--tile:#3c1d17;--line:#977469;--fg:#fbeae0;--muted:#d4ae9f;--accent:#eb9c80;--on-accent:#2a0d05;--sel:#4d2118;--glow:#4a1c12}
-:root[data-skin="mint"]{--bg:#0f1c18;--panel:#152822;--tile:#1c342c;--line:#738d84;--fg:#fafdfc;--muted:#adc9be;--accent:#5fd3a0;--on-accent:#06261a;--sel:#21443a;--glow:#1d3d31}
+:root[data-skin="day"]{--bg:#efe2cf;--panel:#f8efe2;--tile:#eadcc8;--line:#8a6a50;--fg:#24150b;--muted:#5a4330;--accent:#8f4900;--on-accent:#fff6ea;--sel:#f3d9b8;--glow:#f7d9b0;--yellow:#7a5c00;--green:#127a3a;--good:#127a3a;--bad:#c0281c;--red:#c0281c;--blue:#0b5cb8;--gold:#8a6400;--hazec:110,80,170;--boss:#6a2bc4;--scene-op:.16;color-scheme:light;--hpa:#6a2bc4;--fire:#b4440a;--on-bad:#ffffff;--on-gold:#fff6e0}
+:root[data-skin="red"]{--bg:#1e0f0c;--panel:#2e1612;--tile:#3c1d17;--line:#977469;--fg:#fbeae0;--muted:#d4ae9f;--accent:#eb9c80;--on-accent:#2a0d05;--sel:#4d2118;--glow:#4a1c12}
+:root[data-skin="green"]{--bg:#0f1c18;--panel:#152822;--tile:#1c342c;--line:#738d84;--fg:#fafdfc;--muted:#adc9be;--accent:#5fd3a0;--on-accent:#06261a;--sel:#21443a;--glow:#1d3d31}
 :root[data-skin="night"]{--bg:#0d0f1e;--panel:#151933;--tile:#1d2244;--line:#747aa0;--fg:#eef0ff;--muted:#aeb5de;--accent:#ff84bf;--on-accent:#2a0517;--sel:#2a2160;--glow:#28205e}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
@@ -53,8 +53,8 @@ body{margin:0 8px;background:var(--bg);color:var(--fg);font-family:var(--body);f
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:var(--scene-op);pointer-events:none}
 #sceneShade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 35%,transparent),color-mix(in srgb,var(--bg) 70%,transparent))}
-#fog{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:calc(var(--fog) * .9);transition:opacity .4s;
-  background:radial-gradient(ellipse 90% 60% at 50% 110%,rgba(var(--fogc),.75),rgba(var(--fogc),0) 70%),radial-gradient(ellipse 60% 40% at 10% 100%,rgba(var(--fogc),.5),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 100%,rgba(var(--fogc),.5),transparent 70%)}
+#haze{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:calc(var(--haze) * .9);transition:opacity .4s;
+  background:radial-gradient(ellipse 90% 60% at 50% 110%,rgba(var(--hazec),.75),rgba(var(--hazec),0) 70%),radial-gradient(ellipse 60% 40% at 10% 100%,rgba(var(--hazec),.5),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 100%,rgba(var(--hazec),.5),transparent 70%)}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;box-shadow:inset 0 0 120px 30px var(--bad)}
 body.danger #vignette{animation:pulse .8s infinite}
 @keyframes pulse{0%,100%{opacity:0}40%{opacity:.55}}
@@ -81,7 +81,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cup.low i{background:var(--bad)}
 .cup.hold i{background:var(--blue)}
 .card{flex:1;background:color-mix(in srgb,var(--panel) 93%,transparent);border:1px solid var(--line);border-radius:18px;padding:34px 14px 18px;display:flex;flex-direction:column;gap:16px;position:relative;overflow-x:hidden;overflow-y:auto;transition:box-shadow .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.card::after{content:"";position:absolute;inset:auto 0 0 0;height:calc(var(--fog) * 55%);pointer-events:none;background:linear-gradient(to top,rgba(var(--fogc),.3),transparent);transition:height .4s}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:calc(var(--haze) * 55%);pointer-events:none;background:linear-gradient(to top,rgba(var(--hazec),.3),transparent);transition:height .4s}
 .card > section{margin-block:auto}
 .card.golden{box-shadow:0 0 0 2px var(--gold),0 0 30px -4px var(--gold)}
 .card.fever{box-shadow:0 0 0 2px var(--fire),0 0 28px -4px var(--fire)}
@@ -138,8 +138,6 @@ body.lite .ansglow{display:none}
 .overlay::before,.overlay::after{content:"";flex:1 0 0}
 .overlay .n{font-family:var(--display);font-size:clamp(4.5rem,26vw,7rem);line-height:1;color:var(--accent);animation:zoom .6s ease-out}
 @keyframes zoom{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
-.boss-banner .eyes{display:flex;gap:28px}
-.boss-banner .eyes i{width:46px;height:22px;border-radius:50%;animation:blink 1.4s infinite}
 @keyframes blink{45%,55%{transform:scaleY(.15)}}
 .boss-banner b{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,9vw,2.2rem);line-height:1.2;color:var(--boss);animation:zoom .5s ease-out;max-width:100%;padding:0 12px;text-wrap:balance}
 .boss-banner small{color:var(--muted);max-width:30ch}
@@ -183,6 +181,8 @@ body.lite .ansglow{display:none}
 .endstats div{background:var(--tile);border-radius:10px;padding:8px 2px}
 .endstats b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .endstats small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+#vaultStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#vaultStats small{display:block;white-space:normal;line-height:1.25}
 #endScreen{gap:8px}
 #endScreen .row .btn{flex:1 1 100%}
 #endScreen .row .ghost{flex:1 1 0;min-width:0;padding-inline:8px}
@@ -225,7 +225,6 @@ body.lite .ansglow{display:none}
 .versus div.win{border-color:var(--gold)}
 .versus b{display:block;font-family:var(--display);font-weight:400;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .versus small{color:var(--muted)}
-.beans{color:var(--accent);font-weight:700;font-size:.88rem;margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .toggles{display:flex;gap:6px}
 .mute{white-space:nowrap;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer;min-height:34px}
@@ -274,7 +273,6 @@ body.playing .hint::before{content:none}
 @keyframes dreamwob{25%{transform:skewX(4deg) translateY(-2px)}75%{transform:skewX(-4deg) translateY(2px)}}
 .card.dreamy{box-shadow:0 0 0 1px #ff5ad2,0 0 30px -8px #ff5ad2}
 .chap.secret{border-style:dashed}
-.boss-banner .eyes i{background:var(--eye,#ff3b3b);box-shadow:0 0 22px 6px color-mix(in srgb,var(--eye,#ff3b3b) 55%,transparent)}
 body.lite .card{-webkit-backdrop-filter:none;backdrop-filter:none}
 body.locked .app,body.locked #cine{pointer-events:none}
 .pause-btn{position:relative;flex:none;z-index:2;margin:2px 0 12px;font:inherit;font-size:.95rem;font-weight:700;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:99px;padding:5px 18px;min-height:34px;cursor:pointer}
@@ -301,17 +299,6 @@ body.slowmo #scene{filter:brightness(1.6)}
 .choice{font:inherit;font-weight:600;font-size:1rem;background:rgba(255,184,61,.15);color:#f6ead9;border:1px solid #ffb83d;border-radius:14px;padding:10px 16px;min-height:44px;width:min(320px,100%);cursor:pointer}
 .cine-text.me p{color:#bfe0ff}
 .cine-text.me p::before{content:"انت: ";color:#5eb4ff;font-weight:700}
-#cine.credits-on .cine-title{justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(12,8,10,.95),rgba(12,8,10,.3) 45%,transparent 60%)}
-#cine.credits-on .cine-title h1{font-size:clamp(2rem,9vw,2.8rem)}
-.credits{position:absolute;inset:10vh 0 34vh 0;z-index:3;overflow:hidden;pointer-events:none;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
-.credits div{display:flex;flex-direction:column;gap:6px;transform:translateY(100%)}
-.credits.roll div{animation:roll 16s linear forwards}
-@keyframes roll{to{transform:translateY(-110%)}}
-.credits{background:radial-gradient(ellipse 70% 60% at center,rgba(8,5,6,.82),rgba(8,5,6,.4) 60%,transparent 85%)}
-.credits b,.credits span{text-shadow:0 2px 8px #000,0 0 18px #000}
-.credits b{color:#ffb83d;font-family:var(--display);font-weight:400;font-size:1.5rem;margin-top:14px}
-.credits span{color:#e9d6bf;font-size:1rem}
-.credits .en{direction:ltr;unicode-bidi:isolate}
 
 /* Cinematic (deliberately one dark film look) */
 #cine{position:fixed;inset:0;z-index:40;background:#0b0709;color:#f6ead9;cursor:pointer;overflow:hidden;font-family:var(--body)}
@@ -328,8 +315,6 @@ body.slowmo #scene{filter:brightness(1.6)}
 .cine-text.talk p{background:rgba(255,184,61,.08);border:1px solid rgba(255,184,61,.35);border-radius:16px;padding:10px 14px}
 .cine-text.other p{background:rgba(170,190,225,.08);border:1px solid rgba(170,190,225,.35);border-radius:16px;padding:10px 14px}
 .cine-text.other .cine-who b{color:#bcd0ee}
-.cine-text.ghoul p{background:rgba(var(--fogc),.16);border:1px solid rgba(var(--fogc),.55);border-radius:16px;padding:10px 14px;color:#e6dcff;font-weight:500}
-.cine-text.ghoul .cine-who b{color:#c9b5ff}
 .cine-gate,.cine-title{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;text-align:center;padding:24px}
 .cine-gate::before,.cine-gate::after,.cine-title::before,.cine-title::after{content:"";flex:1 0 0}
 .cine-gate{background:rgba(8,5,6,.72)}
@@ -344,7 +329,7 @@ body.slowmo #scene{filter:brightness(1.6)}
 .cine-title .stars{font-size:2.2rem}
 .cine-title .btn{background:#ffb83d;color:#2a1606}
 .card.dreamy.x{}
-@media (prefers-reduced-motion:reduce){.ansglow{animation:ansfade .3s forwards}.credits.roll div{animation:none;transform:none}#goldFlash.on{animation:none}.card.dreamy .stage{animation:none}.flash-bad,.float,.overlay .n,.cine-title h1,.card.bossmode,.card.sway,body.danger #vignette,.logo::before,.logo::after{animation:none}.lid{transition:none}}
+@media (prefers-reduced-motion:reduce){.ansglow{animation:ansfade .3s forwards}#goldFlash.on{animation:none}.card.dreamy .stage{animation:none}.flash-bad,.float,.overlay .n,.cine-title h1,.card.bossmode,.card.sway,body.danger #vignette,.logo::before,.logo::after{animation:none}.lid{transition:none}}
 
 /* Chapter colour worlds: applied while a chapter is played */
 :root[data-ch="1"]{--accent:#ffb83d;--on-accent:#2a1200;--glow:#4a2a18;--boss:#ffb83d;--sel:#3d2a1c}
@@ -352,7 +337,7 @@ body.slowmo #scene{filter:brightness(1.6)}
 :root[data-ch="3"]{--bg:#0d1619;--panel:#142024;--tile:#1b2c31;--line:#6d8587;--fg:#e6f6f4;--muted:#a4c1c1;--accent:#5ed0c4;--on-accent:#05211d;--sel:#1f3d40;--glow:#14313a;--boss:#fff1b0;--yellow:#ffd84a;--green:#4be38c;--red:#ff6a5c;--blue:#5eb4ff;--good:#4be38c;--bad:#ff6a5c;--gold:#ffd84a;color-scheme:dark}
 :root[data-ch="4"]{--bg:#120c19;--panel:#1d1426;--tile:#281c34;--line:#87708d;--fg:#f6eaff;--muted:#c7a8c9;--accent:#ff876a;--on-accent:#2a0b04;--sel:#3a2244;--glow:#3a1830;--boss:#ff7268;--yellow:#ffd84a;--green:#4be38c;--red:#ff6a5c;--blue:#5eb4ff;--good:#4be38c;--bad:#ff6a5c;--gold:#ffd84a;color-scheme:dark}
 :root[data-ch="5"]{--bg:#14081a;--panel:#22102a;--tile:#2e1638;--line:#926c98;--fg:#fbeaff;--muted:#d4a6d8;--accent:#ff74d9;--on-accent:#2a0522;--sel:#43204f;--glow:#3b0f4a;--boss:#ff5dd3;--yellow:#ffd84a;--green:#4be38c;--red:#ff6a5c;--blue:#5eb4ff;--good:#4be38c;--bad:#ff6a5c;--gold:#ffd84a;color-scheme:dark}
-:root[data-ch="1"][data-skin="milk"]{--bg:#120b08;--panel:#241812;--tile:#33231a;--line:#9c7c64;--fg:#fff8ee;--muted:#e0c6ac;--yellow:#ffd84a;--green:#4be38c;--red:#ff6a5c;--blue:#5eb4ff;--good:#4be38c;--bad:#ff6a5c;--gold:#ffd84a;color-scheme:dark;--accent:#ffb83d;--on-accent:#2a1200;--boss:#ffb83d;--hpa:#a35cff;--fire:#ff7a1a;--on-bad:#2a0905;--on-gold:#2a1d00}
+:root[data-ch="1"][data-skin="day"]{--bg:#120b08;--panel:#241812;--tile:#33231a;--line:#9c7c64;--fg:#fff8ee;--muted:#e0c6ac;--yellow:#ffd84a;--green:#4be38c;--red:#ff6a5c;--blue:#5eb4ff;--good:#4be38c;--bad:#ff6a5c;--gold:#ffd84a;color-scheme:dark;--accent:#ffb83d;--on-accent:#2a1200;--boss:#ffb83d;--hpa:#a35cff;--fire:#ff7a1a;--on-bad:#2a0905;--on-gold:#2a1d00}
 body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,border-color .5s,color .5s}
 .next-card{width:100%;text-align:start;display:flex;flex-direction:column;gap:8px;background:var(--sel);border:2px solid var(--accent);border-radius:16px;padding:14px}
 .next-card b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--accent);line-height:1.1}
@@ -456,7 +441,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
 #cine.shake{animation:cshake .5s}
 @keyframes cshake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
 /* ---- old notebook (v18). All notebook colors live here, in one place, so the FW-C04 retune can change them together ---- */
-:root{--nb-paper:#e8d6a8;--nb-paper2:#cdb783;--nb-edge:#85693a;--nb-ink:#2a1c0c;--nb-saber:#274a86;--nb-pencil:#4a4a4a;--nb-dot:#e0392d;--nb-faint:#5a4220;--nb-bg:#120b08}
+:root{--nb-paper:#e8d6a8;--nb-paper2:#cdb783;--nb-edge:#85693a;--nb-ink:#2a1c0c;--nb-hand:#274a86;--nb-pencil:#4a4a4a;--nb-dot:#e0392d;--nb-faint:#5a4220;--nb-bg:#120b08}
 .reddot{position:absolute;top:-4px;inset-inline-end:-4px;width:10px;height:10px;border-radius:50%;background:var(--nb-dot);box-shadow:0 0 0 2px var(--panel,#2a1e18);pointer-events:none}
 .nbbook .reddot{box-shadow:0 0 0 2px var(--nb-paper)}
 #nbBtn{position:relative}
@@ -477,29 +462,15 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
 .nbart{display:flex;justify-content:center;align-items:center;height:140px;margin:0}
 .nbart canvas{width:220px;height:130px;max-width:100%}
 .nbart.sil canvas{filter:brightness(0)}
-.nbsaber{display:block;color:var(--nb-saber);transform:rotate(-1.5deg) skewX(-6deg);margin:0;font-size:.9rem;line-height:28px}
+.nbhand{display:block;color:var(--nb-hand);transform:rotate(-1.5deg) skewX(-6deg);margin:0;font-size:.9rem;line-height:28px}
 .nbpencil{display:block;color:var(--nb-pencil);font-size:.9rem;margin:0;padding-inline-start:12px;border-inline-start:1px dashed #9a9a9a;transform:rotate(.8deg);line-height:28px}
 .nbtext{display:block;margin:0;font-size:.9rem;line-height:28px}
-.nbghq{display:block;color:#5b3a8c;margin:0;font-size:.9rem;line-height:28px}
-.nbweak{margin:28px 0 0;padding:0 10px;background:rgba(58,95,158,.08);outline:1px dashed var(--nb-saber);outline-offset:-1px;border-radius:6px;font-size:.9rem;line-height:28px}
-.nbweak b{color:var(--nb-saber)}
+.nbquote{display:block;color:#5b3a8c;margin:0;font-size:.9rem;line-height:28px}
+.nbweak{margin:28px 0 0;padding:0 10px;background:rgba(58,95,158,.08);outline:1px dashed var(--nb-hand);outline-offset:-1px;border-radius:6px;font-size:.9rem;line-height:28px}
+.nbweak b{color:var(--nb-hand)}
 .nbfresh{position:relative}
 .nbbig{font-size:2.6rem;line-height:56px;text-align:center;letter-spacing:6px;color:rgba(90,60,20,.78);margin:28px 0 0}
-.nbbuy{display:flex;flex-direction:column;width:100%;height:56px;box-sizing:border-box;font:inherit;line-height:28px;text-align:center;padding:0 12px;margin:0;border:0;border-radius:10px;background:var(--nb-ink);color:var(--nb-paper);cursor:pointer}
-.nbbuy b{display:block;line-height:28px;font-size:.95rem}.nbbuy small{display:block;line-height:28px;font-size:.72rem}
-.nbbuy.off{background:rgba(255,255,255,.3);color:var(--nb-faint);box-shadow:inset 0 0 0 2px var(--nb-edge);cursor:default}
-.nbbuy.done{background:transparent;color:var(--nb-ink);box-shadow:none;cursor:default}
-.nbtq{font-weight:700}
-.nbq{display:block;margin:0;font-size:.9rem;line-height:28px;color:var(--nb-faint)}
-.nbnote{display:block;margin:0;text-align:end;font-size:.78rem;color:var(--nb-faint);line-height:28px}
-@media (prefers-reduced-motion:no-preference){.nbpour{animation:nbpour .7s ease-out}@keyframes nbpour{from{opacity:0}to{opacity:1}}}
 .nbblank{text-align:center;color:var(--nb-faint);font-size:.85rem;line-height:28px}
-.nbtear{position:absolute;top:0;left:0;right:0;height:14px;margin:0;background:var(--bg);clip-path:polygon(0 0,100% 0,100% 40%,96% 80%,92% 30%,87% 90%,82% 40%,76% 85%,70% 25%,64% 80%,58% 35%,52% 90%,46% 30%,40% 85%,34% 40%,28% 80%,22% 30%,16% 90%,10% 35%,5% 80%,0 40%)}
-.nbfragw{position:relative;margin:0 0 28px;font-size:.9rem;line-height:28px}
-.nbfrag{padding:0 10px;margin:0;background:rgba(255,255,255,.3);position:relative}
-.nbfrag small{display:block;line-height:28px;color:var(--nb-faint);font-size:.7rem}.nbfrag br{display:none}
-.nbfrag.k1{clip-path:polygon(0 0,100% 4%,98% 100%,3% 96%)}.nbfrag.k2{clip-path:polygon(2% 3%,100% 0,97% 96%,0 100%)}.nbfrag.k3{clip-path:polygon(0 4%,98% 0,100% 100%,2% 97%)}.nbfrag.k4{clip-path:polygon(3% 0,100% 5%,96% 100%,0 95%)}
-.nbfrag.locked{background:rgba(90,60,20,.12);text-align:center;color:var(--nb-faint)}
 @media (prefers-reduced-motion:reduce){.cine-slate.in *{animation:none}.cine-slate i{width:min(220px,50vw)}#cine.shake{animation:none}}
 .sub.world{margin-top:-4px;color:var(--fg);opacity:.85;font-size:.82rem}
 .scene-list{display:grid;grid-template-columns:1fr;gap:8px;width:100%;text-align:start}
@@ -557,7 +528,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
 
 <canvas id="scene"></canvas>
 <div id="sceneShade"></div>
-<div id="fog"></div>
+<div id="haze"></div>
 <div id="vignette"></div>
 
 <div class="app" dir="rtl">
@@ -584,8 +555,8 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
       <div class="sect">أوضاع سريعة</div>
             <div class="modes" id="modes">
         <button class="mode daily" id="mode-daily" data-mode="daily" aria-pressed="false"><b>تحدي النهارده</b><small id="dailySub">نفس الأسئلة للكل</small></button>
-        <button class="mode" id="mode-classic" data-mode="classic" aria-pressed="true"><b>فنجان</b><small>٤٠ ثانية</small></button>
-        <button class="mode" id="mode-esp" data-mode="esp" aria-pressed="false"><b>إسبريسو</b><small>٢٠ ثانية</small></button>
+        <button class="mode" id="mode-classic" data-mode="classic" aria-pressed="true"><b>فحص كامل</b><small>٤٠ ثانية</small></button>
+        <button class="mode" id="mode-quick" data-mode="quick" aria-pressed="false"><b>فحص سريع</b><small>٢٠ ثانية</small></button>
         <button class="mode" id="mode-surv" data-mode="surv" aria-pressed="false"><b>٣ أرواح</b><small>كل سؤال بوقته</small></button>
         <button class="mode duel" id="mode-duel" data-mode="duel" aria-pressed="false"><b>اتنين على موبايل واحد</b></button>
       </div>
@@ -603,11 +574,11 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
       <h2>أول مرة تلعب؟</h2>
       <ul class="welcome-steps">
         <li><b>١. التدريب:</b> دقيقتين بتجرب فيهم كل نوع سؤال، من غير وقت ومن غير خسارة.</li>
-        <li><b>٢. طور القصة:</b> ٤ فصول، كل فصل بتصحّي فيه مكان وبعدين تطرد غول.</li>
-        <li><b>٣. الأوضاع السريعة:</b> جولات قصيرة لما يكون عندك دقيقة.</li>
+        <li><b>٢. الأوضاع السريعة:</b> جولات قصيرة لما يكون عندك دقيقة.</li>
+        <li><b>٣. القصة:</b> القصة الجديدة جاية قريب.</li>
       </ul>
       <button class="btn" id="welTut" style="width:100%">ابدأ التدريب</button>
-      <button class="ghost" id="welSkip">أنا فاهم، وديني للفصل الأول</button>
+      <button class="ghost" id="welSkip">أنا فاهم، وديني للرئيسية</button>
       <button class="ghost" id="welGuide">اقرا «إزاي تلعب»</button>
     </section>
 
@@ -615,7 +586,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
       <h2>إزاي تلعب</h2>
       <button class="btn" id="guideTut" style="width:100%">جرّب التدريب</button>
       <div class="guide">
-<section><h3>الفكرة</h3><p>ضباب نعاس طالع من تكييف الشركة. جاوب أسئلة سريعة صح عشان تطرده، والغلط بياكل من وقتك.</p></section>
+<section><h3>الفكرة</h3><p>جاوب أسئلة سريعة صح قبل ما الوقت يخلص، والغلط بياكل من وقتك.</p></section>
         <section><h3>تتنقل إزاي</h3><p>كارت «الخطوة الجاية» في الرئيسية بيقولك تعمل إيه. وزرار «إيقاف» بيوقف الوقت.</p></section>
         <section><h3>أنواع الأسئلة</h3><ul>
           <li><b>الألوان:</b> لون الحبر هو لون الكلمة نفسه، ومعنى الكلمة هو اللون اللي بتقوله.</li>
@@ -630,16 +601,14 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
           <li><b>الرقم الناقص:</b> اعرف النظام وهات الرقم الناقص.</li>
           <li><b>عدّ المحطات:</b> كام محطة بينك وبين محطتك.</li>
           <li><b>الشبابيك المنورة:</b> عدّ الشبابيك اللي نوّرت.</li></ul>
-          <p>الأربعة الأخيرين بيظهروا في فصول القصة.</p></section>
+          </section>
         <section><h3>حاجات بتساعدك</h3><ul>
           <li><b>الكومبو:</b> كل ٤ صح ورا بعض المضاعف بيكبر.</li>
           <li><b>وضع النار:</b> ١٢ صح ورا بعض، نقط مضاعفة ٦ ثواني.</li>
           <li><b>سؤال الدهب:</b> نقطه ×٣.</li>
           <li><b>سؤال الوقت:</b> جاوب قبل ما الشريط يخلص وتكسب ثواني.</li>
           <li><b>القدرات:</b> تحت الأسئلة. «تجميد» بيوقف الوقت ٥ ثواني، «تخطي» بيعدّي السؤال، و«درع» بيحميك من غلطة. بتكسب واحدة كل ٨ صح ورا بعض (لحد ٣).</li></ul></section>
-        <section><h3>الغيلان</h3><p>في القصة، تجمع نقط الفصل، وبعدها الغول بيطلع بشريط صحة. كل صح بيضربه، وطرده قبل وقته ما يخلص بيعدّيك. لو خسرت ترجعله على طول. في الأوضاع السريعة غول صغير اختياري بيديك نقط ووقت.</p></section>
-        <section><h3>النجوم</h3><p>٣ نجوم في كل فصل: طرد الغول، ودقة ٨٥٪ أو أكتر، وطرده وفاضل ١٠ ثواني. ١٠ نجوم بتفتح فصل سري.</p></section>
-        <section><h3>حبّات البُن</h3><p>كل نقطة بتبقى حبّة بُن. بتطلّع مستواك وبتفتح ألوان جديدة في «خزنتي». ومهمات النهارده بتديك حبّات زيادة.</p></section>
+        <section><h3>البايتات</h3><p>كل نقطة بتبقى بايت. البايتات بتطلّع مستواك، ومهمات النهارده بتديك بايتات زيادة.</p></section>
       </div>
       <div class="row"><button class="ghost" id="guideBack">رجوع</button></div>
     </section>
@@ -671,7 +640,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
     </section>
 
     <section class="screen" id="endScreen" hidden>
-      <p id="endTitle">خلص الفنجان</p>
+      <p id="endTitle">خلص الفحص</p>
       <div class="big" id="finalScore">٠</div>
       <div class="rank" id="rank"></div>
       <p id="endNote"></p>
@@ -698,7 +667,6 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
 
     <section class="screen" id="vaultScreen" hidden>
       <h2>خزنتي</h2>
-      <button class="ghost" id="vaultPrologue" style="width:100%">اتفرج على المقدمة تاني</button>
       <div class="vault-scroll">
         <div class="sect">تقدمك في آخر الجولات</div>
         <div class="chartbox" id="chartBox"></div>
@@ -729,7 +697,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
         <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
         <div class="danger-zone">
           <button class="ghost" id="resetBtn">ابدأ اللعبة من جديد</button>
-          <div id="resetConfirm" hidden><p>متأكد؟ النجوم والحبّات والإنجازات هتتمسح ومش هترجع.</p>
+          <div id="resetConfirm" hidden><p>متأكد؟ تقدمك والإنجازات هتتمسح ومش هترجع.</p>
             <div class="row" style="margin-top:8px"><button class="btn bad" id="resetYes">أيوه امسح</button><button class="ghost" id="resetNo">لأ، رجوع</button></div></div>
         </div>
         <div class="news"><button type="button" class="mis-head" id="newsToggle" aria-expanded="false" aria-controls="newsBody"><span>إيه الجديد</span></button>
@@ -777,8 +745,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
     </div>
     <div class="overlay" id="countdown" hidden><div class="n" id="countN">٣</div><p class="count-sub" id="countSub"></p></div>
     <div class="overlay boss-banner" id="bossBanner" hidden>
-      <div class="eyes"><i></i><i></i></div>
-      <b id="bossTitle">غول النوم وصل!</b>
+        <b id="bossTitle">قفل!</b>
       <small id="bossSub"></small>
     </div>
   </main>
@@ -798,16 +765,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
   <canvas id="cineCv"></canvas>
   <span class="cine-label" id="cineLabel"></span>
   <button class="cine-skip" id="cineSkip">تخطي</button>
-  <div class="cine-text" id="cineText" hidden><div class="cine-who" id="cineWho" hidden><canvas id="cinePor"></canvas><b id="cineWhoName">عم سيد</b></div><p id="cineLine"></p><div class="cine-choice" id="cineChoice" hidden></div><small>دوس في أي حتة عشان تكمل</small></div>
-  <div class="credits" id="credits" hidden><div>
-    <b>فوّق!</b>
-    <b>فكرة وتصميم</b><span>عبدالرحمن فؤاد</span>
-    <b>برمجة ورسم وموسيقى</b><span class="en">Claude</span>
-    <b>بطولة</b><span>عم سيد بتاع البوفيه</span>
-    <b>الغيلان</b><span>غفوة، وَسَن، رُقاد، وسُبات</span>
-    <b>شكر خاص</b><span>لكل حد غمّض عينه في الشغل بعد الغدا</span>
-    <b>استوديو</b><span class="en">Deshret Games</span>
-  </div></div>
+  <div class="cine-text" id="cineText" hidden><div class="cine-who" id="cineWho" hidden><canvas id="cinePor"></canvas><b id="cineWhoName"></b></div><p id="cineLine"></p><div class="cine-choice" id="cineChoice" hidden></div><small>دوس في أي حتة عشان تكمل</small></div>
   <div class="cine-slate" id="cineSlate" hidden><span id="slateK"></span><b id="slateT"></b><i></i><small id="slateC"></small><em>دوس للمتابعة</em></div>
   <div class="cine-gate" id="cineGate" hidden><b>فوّق!</b><div class="ring"></div><span>دوس عشان تبدأ</span></div>
   <div class="cine-title" id="cineTitle" hidden>
@@ -886,16 +844,6 @@ const SP = (function(){
       if (o.towerGlow){ c.fillStyle = rad(c, tx, base - th - tw*.6, 0, tw*3, [[0,o.towerGlow],[1,'rgba(0,0,0,0)']]); c.fillRect(tx - tw*3, base - th - tw*3.6, tw*6, tw*6); }
     }
   }
-  function person(c,x,y,s,sl,rim,dark,lean){
-    lean = lean || 1;
-    const hx = x + lean*sl*s*.12, hy = y - s*1.28 + sl*s*.6;
-    rimFill(c, () => {
-      rrp(c, x - s*.36, y - s*.98 + sl*s*.28, s*.72, s*1.05, s*.3);
-      c.moveTo(hx + s*.25, hy); c.arc(hx, hy, s*.25, 0, 7);
-      if (sl > .3){ c.moveTo(x + lean*s*.5, y - s*.12); c.ellipse(x + lean*s*.08, y - s*.12, s*.46, s*.12, 0, 0, 7); }
-    }, rim, dark, -2.4*lean, -2);
-    return [hx, hy];
-  }
   /* Office worker in profile, sitting on a chair and facing a monitor to the right */
   function workstation(c,x,y,s,t,sl,rim,dark,seed){
     const F = y + s*.9, cx = x - s*.55, hx = cx, hy = y + s*.2, a = sl*1.18;
@@ -927,43 +875,8 @@ const SP = (function(){
       c.beginPath(); c.moveTo(shx + ox, shy + oy); c.quadraticCurveTo(elx + ox, ely + oy, handX + ox, handY + oy); c.stroke();
     }
     const hcx = hx + Math.cos(a)*s*.06 + Math.sin(a)*s*1.24, hcy = hy + Math.sin(a)*s*.06 - Math.cos(a)*s*1.24;
-    zzz(c, hcx, hcy, s, t, sl, seed);
   }
-  /* Audience member seen from behind, sitting in a chair and facing the projector screen */
-  function audience(c,x,y,s,t,sl,tilt,rim,dark,chairCol,seed){
-    const hx = x + tilt*sl*s*.2, hy = y - s*1.12 + sl*s*.3;
-    c.save();
-    rimFill(c, () => { rrp(c, x - s*.44, y - s*.86, s*.88, s*.9, s*.34); }, rim, dark, 0, -2);
-    c.save(); c.translate(hx, hy); c.rotate(tilt*sl*.55);
-    rimFill(c, () => { c.ellipse(0, 0, s*.23, s*.27, 0, 0, 7); }, rim, dark, 0, -2);
-    c.restore();
-    rimFill(c, () => { rrp(c, x - s*.52, y - s*.5, s*1.04, s*.66, s*.14); c.rect(x - s*.46, y + s*.16, s*.07, s*.42); c.rect(x + s*.39, y + s*.16, s*.07, s*.42); }, rim, chairCol, 0, -2);
-    c.restore();
-    zzz(c, hx, hy, s, t, sl, seed);
-  }
-  /* Metro rider sitting on the bench, facing the viewer */
-  function rider(c,x,y,s,t,sl,lean,rim,dark,seed){
-    rimFill(c, () => { rrp(c, x - s*.34, y - s*.06, s*.3, s*.34, s*.1); rrp(c, x + s*.04, y - s*.06, s*.3, s*.34, s*.1); rrp(c, x - s*.32, y + s*.2, s*.24, s*.62, s*.08); rrp(c, x + s*.06, y + s*.2, s*.24, s*.62, s*.08); }, rim, dark, 0, -2);
-    c.save(); c.translate(x, y); c.rotate(lean*sl*.1);
-    rimFill(c, () => { rrp(c, -s*.38, -s*.88 + sl*s*.08, s*.76, s*.92, s*.3); }, rim, dark, 0, -2);
-    const hx = lean*sl*s*.24, hy = -s*1.12 + sl*s*.2;
-    c.save(); c.translate(hx, hy); c.rotate(lean*sl*.55);
-    rimFill(c, () => { c.ellipse(0, 0, s*.22, s*.26, 0, 0, 7); }, rim, dark, 0, -2);
-    c.restore(); c.restore();
-    zzz(c, x + hx, y + hy, s, t, sl, seed);
-  }
-  function zzz(c,hx,hy,s,t,sl,seed){
-    if (sl < .5) return;
-    c.fillStyle = '#d9c8ff'; c.textAlign = 'center';
-    for (let k = 0; k < 3; k++){
-      const ph = (t*.3 + k/3 + seed*.21) % 1;
-      c.globalAlpha = Math.sin(ph*Math.PI)*(sl - .4)*1.4;
-      c.font = `700 ${Math.round(s*.3*(.6 + ph))}px sans-serif`;
-      c.fillText('z', hx + s*.2 + ph*s*.55, hy - s*.35 - ph*s*1.1);
-    }
-    c.globalAlpha = 1;
-  }
-  function fog(c,w,h,t,f,col){
+  function haze(c,w,h,t,f,col){
     if (f < .01) return;
     const a = .5*Math.min(1, f*1.4), M = Math.max(w,h);
     for (let i = 0; i < 11; i++){
@@ -979,130 +892,6 @@ const SP = (function(){
       for (let j = 0; j <= 20; j++){ const x = j/20*w, y = y0 + Math.sin(t*.6 + j*.5 + i)*h*.015; j ? c.lineTo(x,y) : c.moveTo(x,y); }
       c.stroke();
     }
-  }
-  function glowEyes(c, pts, rx, ry, col, blur){
-    c.shadowColor = col; c.shadowBlur = blur; c.fillStyle = col;
-    for (const [x, y, rot] of pts){ c.beginPath(); c.ellipse(x, y, rx, ry, rot||0, 0, 7); c.fill(); }
-    c.shadowBlur = 0;
-  }
-  function ghoul(c,w,h,t,e,cy,kind){
-    if (e < .01) return;
-    kind = kind || 'big';
-    const blink = Math.sin(t*1.6) > .94 ? .12 : 1;
-    c.save(); c.globalAlpha = e;
-    if (kind === 'small'){
-      const S = Math.min(w, h*.7)*.36, cx = w/2 + Math.sin(t*.9)*w*.05, y = (cy || h*.45) + Math.sin(t*2)*S*.05;
-      c.fillStyle = rad(c, cx, y, S*.1, S*1.1, [[0,'rgba(30,12,48,.95)'],[.7,'rgba(44,20,70,.8)'],[1,'rgba(44,20,70,0)']]);
-      c.beginPath(); c.ellipse(cx, y, S*.95, S*.85, 0, 0, 7); c.fill();
-      c.fillStyle = 'rgba(30,12,48,.95)';
-      for (const sd of [-1,1]){ c.beginPath(); c.moveTo(cx + sd*S*.35, y - S*.55); c.lineTo(cx + sd*S*.55, y - S*1.05); c.lineTo(cx + sd*S*.15, y - S*.62); c.fill(); }
-      glowEyes(c, [[cx - S*.24, y - S*.1],[cx + S*.24, y - S*.1]], S*.16, S*.16*blink, '#ffb43d', S*.3);
-      c.fillStyle = '#1a0a24'; for (const sd of [-1,1]){ c.beginPath(); c.arc(cx + sd*S*.24 + Math.sin(t)*S*.04, y - S*.1, S*.06*blink, 0, 7); c.fill(); }
-      c.fillStyle = '#f6ead9'; for (const sd of [-1,1]){ c.beginPath(); c.moveTo(cx + sd*S*.12, y + S*.25); c.lineTo(cx + sd*S*.06, y + S*.38); c.lineTo(cx, y + S*.25); c.fill(); }
-    } else if (kind === 'tie'){
-      const S = Math.min(w, h*.7)*.55, cx = w/2 + Math.sin(t*.4)*w*.02, y = cy || h*.4;
-      c.fillStyle = rad(c, cx, y + S*.9, S*.1, S*1.3, [[0,'rgba(18,8,32,.96)'],[.6,'rgba(34,16,58,.8)'],[1,'rgba(34,16,58,0)']]);
-      c.beginPath(); c.ellipse(cx, y + S*.95, S*1.3, S*.85, 0, 0, 7); c.fill();
-      c.fillStyle = 'rgba(14,6,26,.97)'; c.beginPath(); c.ellipse(cx, y, S*.38, S*.46, 0, 0, 7); c.fill();
-      c.fillStyle = '#f0e6ff'; c.globalAlpha = e*.85; c.beginPath(); c.moveTo(cx - S*.22, y + S*.48); c.lineTo(cx, y + S*.68); c.lineTo(cx + S*.22, y + S*.48); c.lineTo(cx, y + S*.56); c.fill();
-      c.globalAlpha = e; c.fillStyle = '#b3243a'; c.beginPath(); c.moveTo(cx - S*.07, y + S*.58); c.lineTo(cx + S*.07, y + S*.58); c.lineTo(cx + S*.11, y + S*1.2); c.lineTo(cx, y + S*1.34); c.lineTo(cx - S*.11, y + S*1.2); c.closePath(); c.fill();
-      const lid = .35 + .15*Math.sin(t*.8);
-      glowEyes(c, [[cx - S*.14, y + S*.02],[cx + S*.14, y + S*.02]], S*.09, S*.045*lid*2*blink, '#ff4a3d', S*.15);
-      c.strokeStyle = 'rgba(255,74,61,.6)'; c.lineWidth = S*.02;
-      for (const sd of [-1,1]){ c.beginPath(); c.moveTo(cx + sd*S*.05, y - S*.07); c.lineTo(cx + sd*S*.24, y - S*.1); c.stroke(); }
-      c.fillStyle = '#d9c8ff'; c.font = `700 ${Math.round(S*.16)}px sans-serif`; c.textAlign = 'center';
-      const ph = (t*.4) % 1; c.globalAlpha = e*Math.sin(ph*Math.PI); c.fillText('z', cx + S*.42 + ph*S*.3, y - S*.3 - ph*S*.5);
-    } else if (kind === 'metro'){
-      const S = Math.min(w, h*.7)*.5, cx = w/2 + Math.sin(t*1.4)*w*.03, y = cy || h*.42;
-      c.strokeStyle = 'rgba(30,12,48,.85)'; c.lineCap = 'round'; c.lineWidth = S*.07;
-      for (const sd of [-1,1]){ c.beginPath(); c.moveTo(cx + sd*S*.2, y - S*.2); c.quadraticCurveTo(cx + sd*S*.6, y - S*.9, cx + sd*S*.55 + Math.sin(t*1.4)*S*.05, y - S*1.3); c.stroke(); }
-      c.fillStyle = rad(c, cx, y + S*.3, S*.1, S*1.2, [[0,'rgba(22,10,40,.96)'],[.6,'rgba(34,16,58,.8)'],[1,'rgba(34,16,58,0)']]);
-      c.beginPath(); c.ellipse(cx, y + S*.4, S*.55, S*1.2, 0, 0, 7); c.fill();
-      c.fillStyle = 'rgba(16,6,30,.97)'; c.beginPath(); c.ellipse(cx, y - S*.12, S*.3, S*.36, 0, 0, 7); c.fill();
-      glowEyes(c, [[cx - S*.12, y - S*.12],[cx + S*.12, y - S*.12]], S*.08, S*.08*blink, '#fff1b0', S*.4);
-      c.globalCompositeOperation = 'lighter'; c.globalAlpha = e*.12;
-      c.fillStyle = '#fff1b0'; c.beginPath(); c.moveTo(cx - S*.12, y - S*.12); c.lineTo(cx - S*.9, y + S*1.4); c.lineTo(cx + S*.9, y + S*1.4); c.lineTo(cx + S*.12, y - S*.12); c.fill();
-    } else {
-      const multi = kind === 'dream', S = Math.min(w, h*.7)*(multi ? .58 : .62), cx = w/2 + Math.sin(t*.4)*w*.02;
-      cy = cy || h*.4;
-      if (multi){
-        c.strokeStyle = 'rgba(255,90,200,.35)'; c.lineWidth = 2;
-        for (let i = 0; i < 3; i++){ c.beginPath(); c.ellipse(cx, cy, S*(.8 + i*.25), S*(.3 + i*.08), t*.3*(i%2 ? -1 : 1) + i, 0, 7); c.stroke(); }
-      }
-      c.fillStyle = rad(c, cx, cy + S*.55, S*.1, S*1.25, [[0,'rgba(22,8,36,.96)'],[.55,'rgba(38,16,62,.78)'],[1,'rgba(38,16,62,0)']]);
-      c.beginPath(); c.ellipse(cx, cy + S*.55, S*1.25, S*1.0, 0, 0, 7); c.fill();
-      c.fillStyle = rad(c, cx, cy, S*.05, S*.62, [[0,'rgba(10,3,18,1)'],[.75,'rgba(24,8,40,.92)'],[1,'rgba(24,8,40,0)']]);
-      c.beginPath(); c.ellipse(cx, cy, S*.5, S*.62, 0, 0, 7); c.fill();
-      c.fillStyle = 'rgba(12,4,22,.95)';
-      for (const sd of [-1,1]){ c.beginPath(); c.moveTo(cx + sd*S*.28, cy - S*.42); c.quadraticCurveTo(cx + sd*S*.62, cy - S*.75, cx + sd*S*.5, cy - S*1.05); c.quadraticCurveTo(cx + sd*S*.45, cy - S*.7, cx + sd*S*.12, cy - S*.52); c.fill(); }
-      if (multi){
-        const pts = [[-.3,-.1,.25],[-.14,-.2,.1],[0,-.04,0],[.14,-.2,-.1],[.3,-.1,-.25]].map(([x,y,r]) => [cx + x*S, cy + y*S, r]);
-        glowEyes(c, pts, S*.06, S*.035*blink, '#ff5ad2', S*.15);
-      } else {
-        glowEyes(c, [[cx - S*.17, cy - S*.02, -.22],[cx + S*.17, cy - S*.02, .22]], S*.085, S*.04*blink, '#ff4a3d', S*.18);
-      }
-      c.shadowColor = '#ff3b3b'; c.shadowBlur = S*.08; c.strokeStyle = multi ? 'rgba(255,90,210,.55)' : 'rgba(255,74,61,.55)'; c.lineWidth = S*.015;
-      c.beginPath(); c.arc(cx, cy + S*.12, S*.16, .25*Math.PI, .75*Math.PI); c.stroke(); c.shadowBlur = 0;
-    }
-    c.restore();
-  }
-  function cup(c,w,h,t,k){
-    if (k < .01) return;
-    const s = Math.min(w, h*.62)*.15, x = w/2 + s*.55, y = h*.6;
-    c.save(); c.globalAlpha = k; c.lineCap = 'round'; c.lineJoin = 'round';
-    c.fillStyle = rad(c, x - s*.6, y, 0, s*3.4, [[0,'rgba(255,184,61,.4)'],[1,'rgba(255,184,61,0)']]); c.fillRect(x - s*4, y - s*3.4, s*7, s*6.8);
-    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x - s*.6, y + s*.78, s*2.5, s*.26, 0, 0, 7); c.fill();
-    /* brass kanaka (Egyptian coffee pot) */
-    const kx = x - s*1.85, ky = y + s*.72;
-    const brass = lin(c, kx - s*.6, 0, kx + s*.6, 0, [[0,'#7a4c16'],[.35,'#f2c46e'],[.55,'#ffe2a0'],[1,'#8a5a1e']]);
-    c.fillStyle = brass;
-    c.beginPath();
-    c.moveTo(kx - s*.32, ky - s*1.12); c.lineTo(kx + s*.32, ky - s*1.12);
-    c.bezierCurveTo(kx + s*.3, ky - s*.75, kx + s*.62, ky - s*.55, kx + s*.6, ky - s*.18);
-    c.quadraticCurveTo(kx + s*.58, ky, kx + s*.4, ky);
-    c.lineTo(kx - s*.4, ky); c.quadraticCurveTo(kx - s*.58, ky, kx - s*.6, ky - s*.18);
-    c.bezierCurveTo(kx - s*.62, ky - s*.55, kx - s*.3, ky - s*.75, kx - s*.32, ky - s*1.12);
-    c.closePath(); c.fill();
-    c.fillStyle = '#ffe9b8'; c.beginPath(); c.ellipse(kx, ky - s*1.12, s*.33, s*.07, 0, 0, 7); c.fill();
-    c.fillStyle = '#2b1608'; c.beginPath(); c.ellipse(kx, ky - s*1.12, s*.27, s*.05, 0, 0, 7); c.fill();
-    c.fillStyle = brass; c.beginPath(); c.moveTo(kx + s*.28, ky - s*1.14); c.quadraticCurveTo(kx + s*.48, ky - s*1.22, kx + s*.56, ky - s*1.3); c.lineTo(kx + s*.38, ky - s*1.06); c.fill();
-    c.strokeStyle = '#5b3a12'; c.lineWidth = s*.1; c.beginPath(); c.moveTo(kx - s*.3, ky - s*.98); c.lineTo(kx - s*1.25, ky - s*1.55); c.stroke();
-    c.strokeStyle = '#2a1a0c'; c.lineWidth = s*.12; c.beginPath(); c.moveTo(kx - s*.85, ky - s*1.3); c.lineTo(kx - s*1.3, ky - s*1.58); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(kx - s*.28, ky - s*.42, s*.06, s*.22, .2, 0, 7); c.fill();
-    /* saucer */
-    c.fillStyle = lin(c, 0, y + s*.5, 0, y + s*.78, [[0,'#ffffff'],[1,'#d8cdbd']]);
-    c.beginPath(); c.ellipse(x, y + s*.62, s*1.0, s*.2, 0, 0, 7); c.fill();
-    c.strokeStyle = '#d9a640'; c.lineWidth = s*.03; c.beginPath(); c.ellipse(x, y + s*.6, s*.92, s*.16, 0, 0, 7); c.stroke();
-    c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(x, y + s*.58, s*.5, s*.08, 0, 0, 7); c.fill();
-    /* handle */
-    c.strokeStyle = '#efe6d8'; c.lineWidth = s*.11; c.beginPath(); c.ellipse(x + s*.6, y + s*.02, s*.2, s*.24, 0, -1.6, 1.5); c.stroke();
-    c.strokeStyle = '#d9a640'; c.lineWidth = s*.025; c.beginPath(); c.ellipse(x + s*.6, y + s*.02, s*.2, s*.24, 0, -1.4, 1.3); c.stroke();
-    /* cup body: Egyptian fengan, slightly tulip shaped */
-    c.fillStyle = lin(c, x - s*.6, 0, x + s*.6, 0, [[0,'#ffffff'],[.4,'#f6f0e6'],[1,'#c9b9a2']]);
-    c.beginPath(); c.moveTo(x - s*.58, y - s*.32);
-    c.bezierCurveTo(x - s*.6, y + s*.05, x - s*.42, y + s*.5, x - s*.2, y + s*.56);
-    c.lineTo(x + s*.2, y + s*.56);
-    c.bezierCurveTo(x + s*.42, y + s*.5, x + s*.6, y + s*.05, x + s*.58, y - s*.32); c.closePath(); c.fill();
-    c.strokeStyle = '#2d5d8a'; c.lineWidth = s*.035;
-    c.beginPath(); c.moveTo(x - s*.55, y - s*.1); c.bezierCurveTo(x - s*.2, y - s*.02, x + s*.2, y - s*.02, x + s*.55, y - s*.1); c.stroke();
-    c.fillStyle = '#2d5d8a';
-    for (let i = -2; i <= 2; i++){ c.beginPath(); c.arc(x + i*s*.2, y + s*.02 + Math.abs(i)*s*.02, s*.035, 0, 7); c.fill(); }
-    c.strokeStyle = '#d9a640'; c.lineWidth = s*.045; c.beginPath(); c.ellipse(x, y - s*.32, s*.58, s*.13, 0, 0, 7); c.stroke();
-    c.fillStyle = '#3a1d0d'; c.beginPath(); c.ellipse(x, y - s*.32, s*.53, s*.11, 0, 0, 7); c.fill();
-    c.fillStyle = rad(c, x - s*.05, y - s*.33, s*.05, s*.5, [[0,'#e2b37c'],[.6,'#b9824d'],[1,'#7a4a24']]);
-    c.beginPath(); c.ellipse(x, y - s*.325, s*.47, s*.09, 0, 0, 7); c.fill();
-    c.fillStyle = 'rgba(255,240,215,.75)';
-    for (let i = 0; i < 9; i++){ const bx = x + Math.cos(i*2.3)*s*.33*((i%3 + 1)/3), by = y - s*.325 + Math.sin(i*2.3)*s*.06*((i%3 + 1)/3); c.beginPath(); c.arc(bx, by, s*(.012 + (i%2)*.01), 0, 7); c.fill(); }
-    c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(x - s*.4, y + s*.08, s*.05, s*.2, .12, 0, 7); c.fill();
-    /* steam from cup and pot */
-    const ribbon = (bx, by, k2, len) => {
-      c.strokeStyle = lin(c, 0, by, 0, by - len, [[0,'rgba(255,248,235,.5)'],[1,'rgba(255,248,235,0)']]);
-      c.lineWidth = s*.08; c.beginPath();
-      for (let j = 0; j <= 22; j++){ const yy = by - j*len/22, xx = bx + Math.sin(t*2 + j*.35 + k2*2.1)*s*(.04 + j*.008); j ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
-      c.stroke();
-    };
-    ribbon(x - s*.2, y - s*.42, 0, s*2.1); ribbon(x + s*.15, y - s*.42, 1, s*2.3); ribbon(kx, ky - s*1.2, 2, s*1.4);
-    c.restore();
   }
   let grain = null;
   function post(c,w,h,t,o){
@@ -1167,220 +956,24 @@ const SP = (function(){
       const P = h > w, n = P ? 2 : 3, rim = '#ec9447', dark = '#0e080a';
       for (let i = 0; i < n; i++){
         const s = Math.min(w/n*.3, h*.085), x = w*((i + .5)/n) - s*.35, y = h*.68;
-        const sl = Math.max(0, Math.min(1, p.sleep*1.3 - i*.15));
-        workstation(c, x, y, s, t, sl, rim, dark, i);
+        workstation(c, x, y, s, t, 0, rim, dark, i);
       }
     }
   };
-  const meeting = {
-    back(c,w,h,t,p){
-      const P = h > w;
-      c.fillStyle = lin(c,0,0,0,h,[[0,'#100d1b'],[1,'#06050a']]); c.fillRect(0,0,w,h);
-      for (let i = 0; i < 9; i++){ c.fillStyle = `rgba(255,150,80,${.05 + .04*Math.sin(t + i)})`; c.fillRect(0, h*.08 + i*h*.035, w*.06, h*.008); c.fillRect(w*.94, h*.08 + i*h*.035, w*.06, h*.008); }
-      const sw = w*(P ? .78 : .5), sx = (w - sw)/2, sy = h*.09, sh = sw*.58;
-      c.fillStyle = rad(c, w/2, sy + sh/2, 0, sw*.9, [[0,'rgba(140,165,255,.3)'],[1,'rgba(140,165,255,0)']]); c.fillRect(0,0,w,h*.6);
-      c.fillStyle = '#d7defa'; c.fillRect(sx, sy, sw, sh);
-      c.fillStyle = '#c2cbef'; c.fillRect(sx, sy, sw, sh*.16);
-      c.fillStyle = '#3b3f6b'; c.font = `700 ${Math.round(sh*.09)}px "Readex Pro",sans-serif`; c.textAlign = 'center'; c.direction = 'rtl';
-      c.fillText('الإنتاجية بعد الغدا', w/2, sy + sh*.11);
-      const bars = 6;
-      for (let i = 0; i < bars; i++){
-        const bh = sh*.62*(1 - i/bars*.85)*(1 - p.fog*.25) + Math.sin(t*1.5 + i)*sh*.01;
-        c.fillStyle = i < 2 ? '#6c79d9' : i < 4 ? '#e3a64a' : '#e3594a';
-        c.fillRect(sx + sw*.1 + i*sw*.135, sy + sh*.92 - bh, sw*.09, bh);
-      }
-      c.fillStyle = '#2a2d4d'; c.fillRect(sx - 4, sy + sh, sw + 8, 6);
-      c.save(); c.globalCompositeOperation = 'lighter';
-      const ox = w/2, oy = h*.98;
-      c.fillStyle = lin(c, ox, oy, ox, sy + sh/2, [[0,'rgba(170,190,255,.02)'],[1,'rgba(170,190,255,.14)']]);
-      c.beginPath(); c.moveTo(ox - w*.02, oy); c.lineTo(sx, sy); c.lineTo(sx + sw, sy + sh); c.lineTo(ox + w*.02, oy); c.closePath(); c.fill();
-      c.restore();
-      dust(c, sx, sy + sh*.2, sw, h*.7, t, 34, 'rgba(200,215,255,.9)', 1);
-    },
-    front(c,w,h,t,p){
-      const P = h > w, rim = '#9fb2ff', dark = '#07060c';
-      c.fillStyle = lin(c,0,h*.55,0,h,[[0,'#0c0a14'],[1,'#050409']]); c.fillRect(0, h*.55, w, h*.45);
-      const rows = [[.58,.05,P ? 3 : 5],[.72,.072,P ? 3 : 4],[.88,.1,P ? 2 : 3]];
-      rows.forEach(([ry, rs, n], r) => {
-        const s = h*rs, y = h*ry, span = w*(.62 + r*.2);
-        for (let i = 0; i < n; i++){
-          const x = w/2 - span/2 + span*(n === 1 ? .5 : i/(n - 1));
-          const sl = Math.max(0, Math.min(1, p.sleep*1.3 - ((i + r)%3)*.12));
-          audience(c, x, y, s, t, sl, (i + r) % 2 ? 1 : -1, rim, dark, '#1b1730', r*5 + i);
-        }
-      });
-    }
-  };
-  const metro = {
-    back(c,w,h,t,p){
-      const P = h > w;
-      c.fillStyle = lin(c,0,0,0,h,[[0,'#1d2330'],[.5,'#151a24'],[1,'#0a0c11']]); c.fillRect(0,0,w,h);
-      c.fillStyle = '#2a3242'; c.fillRect(0, h*.05, w, h*.012);
-      const wy = h*(P ? .2 : .22), wh = h*(P ? .2 : .26), n = P ? 2 : 3, gap = w*.04, ww = (w - gap*(n + 1))/n;
-      for (let i = 0; i < n; i++){
-        const x = gap + i*(ww + gap);
-        c.save(); c.beginPath(); rrp(c, x, wy, ww, wh, ww*.08); c.clip();
-        c.fillStyle = '#05060a'; c.fillRect(x, wy, ww, wh);
-        for (let k = 0; k < 7; k++){
-          const span = ww + 400, lx = x + ww + 200 - ((k*233 + t*1100) % span), ly = wy + wh*(.25 + (k%3)*.22);
-          c.fillStyle = lin(c, lx, 0, lx + 160, 0, [[0,'rgba(255,214,140,.9)'],[1,'rgba(255,214,140,0)']]);
-          c.fillRect(lx, ly, 160, 3);
-        }
-        c.fillStyle = 'rgba(160,190,230,.06)'; c.fillRect(x, wy, ww*.4, wh);
-        c.restore();
-        c.strokeStyle = '#3a4456'; c.lineWidth = 5; c.beginPath(); rrp(c, x, wy, ww, wh, ww*.08); c.stroke();
-      }
-      const sx = w*.5, sy = h*.1, sw = Math.min(w*.7, 360);
-      c.fillStyle = '#0d1018'; c.fillRect(sx - sw/2, sy, sw, h*.05);
-      c.fillStyle = '#d93b30'; c.fillRect(sx - sw*.42, sy + h*.034, sw*.84, 3);
-      for (let i = 0; i < 6; i++){ c.fillStyle = i === 3 ? '#ffd84a' : '#f6ead9'; c.beginPath(); c.arc(sx - sw*.42 + i*sw*.168, sy + h*.035, 4, 0, 7); c.fill(); }
-      c.fillStyle = '#f6ead9'; c.font = `700 ${Math.round(h*.017)}px "Readex Pro",sans-serif`; c.textAlign = 'center'; c.direction = 'rtl';
-      c.fillText('المحطة الجاية: محطتك', sx, sy + h*.022);
-      c.strokeStyle = '#6a7486'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, h*.075); c.lineTo(w, h*.075); c.stroke();
-      for (let i = 0; i < 7; i++){
-        const x = w*(i + .5)/7, a = Math.sin(t*1.5 + i*.4)*.22;
-        const ex = x + Math.sin(a)*h*.06, ey = h*.075 + Math.cos(a)*h*.06;
-        c.strokeStyle = '#4e5869'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, h*.075); c.lineTo(ex, ey); c.stroke();
-        c.strokeStyle = '#8b95a8'; c.lineWidth = 3; c.beginPath(); c.arc(ex, ey + 9, 9, 0, 7); c.stroke();
-      }
-      const flick = .5 + .5*Math.sin(t*9);
-      c.fillStyle = `rgba(255,214,140,${.035*flick})`; c.fillRect(0, wy + wh, w, h);
-      c.fillStyle = '#0b0d12'; c.fillRect(0, h*.84, w, h*.16);
-    },
-    front(c,w,h,t,p){
-      const P = h > w, rim = '#a9bfe0', dark = '#07080c';
-      rimFill(c, () => { rrp(c, -10, h*.45, w + 20, h*.23, 14); }, rim, '#283041', 0, -2);
-      const n = P ? 2 : 4;
-      for (let i = 0; i < n; i++){
-        const s = Math.min(h*.1, w/n*.4), x = w*(i + .5)/n, y = h*.67;
-        const sl = Math.max(0, Math.min(1, p.sleep*1.3 - i*.12));
-        rider(c, x, y, s, t, sl, i % 2 ? 1 : -1, rim, dark, i);
-      }
-      rimFill(c, () => { rrp(c, -10, h*.668, w + 20, h*.04, 10); }, rim, '#1c2230', 0, -2);
-    }
-  };
-  const roof = {
-    back(c,w,h,t,p){
-      c.fillStyle = lin(c,0,0,0,h,[[0,'#070918'],[.5,'#1b1540'],[.75,'#4a2550'],[1,'#7a3a3e']]); c.fillRect(0,0,w,h);
-      for (let i = 0; i < 90; i++){
-        const x = ((i*73) % 997)/997*w, y = ((i*131) % 613)/613*h*.55, tw = .5 + .5*Math.sin(t*2 + i*1.7);
-        c.fillStyle = `rgba(255,255,255,${.25 + .6*tw*((i%5)/5)})`; c.fillRect(x, y, i%7 === 0 ? 2 : 1.2, i%7 === 0 ? 2 : 1.2);
-      }
-      const mx = w*.78, my = h*.13, mr = Math.min(w,h)*.06;
-      c.fillStyle = rad(c, mx, my, mr, mr*5, [[0,'rgba(255,240,210,.28)'],[1,'rgba(255,240,210,0)']]); c.fillRect(0,0,w,h);
-      c.fillStyle = '#fff3d8'; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
-      c.fillStyle = 'rgba(200,180,150,.25)'; c.beginPath(); c.arc(mx - mr*.3, my - mr*.2, mr*.25, 0, 7); c.arc(mx + mr*.35, my + mr*.3, mr*.18, 0, 7); c.fill();
-      c.fillStyle = rad(c, w/2, h*.72, 0, w*.9, [[0,'rgba(255,140,90,.35)'],[1,'rgba(255,140,90,0)']]); c.fillRect(0, 0, w, h);
-      drawCity(c, 41, -w*.05, w*1.1, h*.7, h*.22, '#2a1838', {lights:'#ffcf7a'});
-    },
-    mid(c,w,h,t,p){
-      drawCity(c, 57, -w*.05, w*1.1, h*.78, h*.3, '#140b1e', {lights:'#ffd98f', tower:.62, towerGlow:'rgba(255,90,90,.6)'});
-    },
-    front(c,w,h,t,p){
-      const rim = '#ff9a6a', dark = '#07050a';
-      rimFill(c, () => { c.rect(-10, h*.8, w + 20, h*.22); }, rim, dark, 0, -2);
-      const dishes = [[.14,.79,1],[.33,.8,.75],[.86,.79,.9]];
-      for (const [dx, dy, sc] of dishes){
-        const x = w*dx, y = h*dy, s = Math.min(w,h)*.07*sc;
-        rimFill(c, () => { c.ellipse(x, y - s*1.2, s*.9, s*.6, -.5, 0, 7); c.rect(x - 2, y - s*1.1, 4, s*1.1); c.moveTo(x, y - s*1.2); c.rect(x + s*.2, y - s*1.6, 3, s*.8); }, rim, dark, -2, -2);
-      }
-      const tx = w*.6, s = Math.min(w,h)*.1, ty = h*.8;
-      rimFill(c, () => { rrp(c, tx - s*.6, ty - s*1.7, s*1.2, s*.9, s*.12); c.rect(tx - s*.5, ty - s*.8, 5, s*.8); c.rect(tx + s*.45, ty - s*.8, 5, s*.8); }, rim, dark, -2, -2);
-      c.strokeStyle = '#0b0710'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h*.7); c.quadraticCurveTo(w*.25, h*.74, w*.45, h*.71); c.stroke();
-      const cl = ['#5a2f45','#2f4a5a','#5a4a2f'];
-      for (let i = 0; i < 3; i++){
-        const x = w*(.08 + i*.12), y = h*(.722 - i*.004), sw = Math.sin(t*1.8 + i)*.15;
-        c.save(); c.translate(x, y); c.rotate(sw); c.fillStyle = cl[i]; c.fillRect(-w*.03, 0, w*.06, h*.05); c.restore();
-      }
-    }
-  };
-  const dream = {
-    back(c,w,h,t,p){
-      c.fillStyle = lin(c,0,0,0,h,[[0,'#12061f'],[.45,'#3b0f4a'],[.7,'#6e1d63'],[1,'#1a0822']]); c.fillRect(0,0,w,h);
-      for (let i = 0; i < 70; i++){ const x = ((i*83) % 991)/991*w, y = ((i*149) % 577)/577*h*.6; c.fillStyle = `rgba(255,200,255,${.2 + .5*(.5 + .5*Math.sin(t*1.5 + i))})`; c.fillRect(x, y, 1.5, 1.5); }
-      const mx = w*.5, my = h*.2, mr = Math.min(w,h)*.13;
-      c.fillStyle = rad(c, mx, my, mr, mr*3.2, [[0,'rgba(255,170,230,.35)'],[1,'rgba(255,170,230,0)']]); c.fillRect(0,0,w,h);
-      c.fillStyle = '#ffe7f6'; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
-      const lx = Math.sin(t*.7)*mr*.35, ly = Math.cos(t*.5)*mr*.15;
-      c.fillStyle = '#7a1f6e'; c.beginPath(); c.arc(mx + lx, my + ly, mr*.45, 0, 7); c.fill();
-      c.fillStyle = '#16051c'; c.beginPath(); c.ellipse(mx + lx, my + ly, mr*.12, mr*.32, 0, 0, 7); c.fill();
-      const lidv = Math.sin(t*.9) > .96 ? 1 : 0;
-      if (lidv){ c.fillStyle = '#3b0f4a'; c.beginPath(); c.arc(mx, my, mr*1.02, 0, 7); c.fill(); }
-      const hz = h*.62;
-      c.fillStyle = '#1c0826'; c.fillRect(0, hz, w, h - hz);
-      c.save(); c.beginPath(); c.rect(0, hz, w, h - hz); c.clip();
-      for (let i = 0; i < 12; i++){
-        const y0 = hz + Math.pow(i/12, 2)*(h - hz), y1 = hz + Math.pow((i + 1)/12, 2)*(h - hz);
-        for (let j = -12; j < 12; j++){
-          if ((i + j) % 2) continue;
-          const sx0 = w/2 + j*(w*.02 + (y0 - hz)*.9/12*12/ 6), sx1 = w/2 + (j + 1)*(w*.02 + (y0 - hz)*.9/12*12/6);
-          const bx0 = w/2 + j*(w*.02 + (y1 - hz)*.9/12*12/6), bx1 = w/2 + (j + 1)*(w*.02 + (y1 - hz)*.9/12*12/6);
-          c.fillStyle = 'rgba(255,120,220,.12)'; c.beginPath(); c.moveTo(sx0, y0); c.lineTo(sx1, y0); c.lineTo(bx1, y1); c.lineTo(bx0, y1); c.fill();
-        }
-      }
-      c.restore();
-      for (let i = 0; i < 4; i++){
-        const cx = w*(.15 + i*.24), cy = h*(.32 + (i%2)*.12) + Math.sin(t*.8 + i)*h*.02, r = Math.min(w,h)*(.045 + (i%2)*.02);
-        c.fillStyle = '#f6e3ff'; c.globalAlpha = .85; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.globalAlpha = 1;
-        c.strokeStyle = '#3b0f4a'; c.lineWidth = 2; c.lineCap = 'round';
-        const a1 = -t*(1.5 + i*.4), a2 = -t*(.3 + i*.1);
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a1)*r*.8, cy + Math.sin(a1)*r*.8); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a2)*r*.5, cy + Math.sin(a2)*r*.5); c.stroke();
-      }
-    },
-    front(c,w,h,t,p){
-      const rim = '#ff7ad9', dark = '#12041a';
-      for (let i = 0; i < 3; i++){
-        const x = w*(.2 + i*.3), y = h*(.78 + (i%2)*.06) + Math.sin(t*.9 + i*2)*h*.015, s = Math.min(w,h)*.08, r = Math.sin(t*.4 + i)*.25;
-        c.save(); c.translate(x, y); c.rotate(r);
-        rimFill(c, () => { c.rect(-s, -s*.15, s*2, s*.12); c.rect(-s*.9, -s*.03, s*.08, s*.6); c.rect(s*.82, -s*.03, s*.08, s*.6); rrp(c, -s*.3, -s*.85, s*.7, s*.5, s*.05); }, rim, dark, -2, -2);
-        c.restore();
-      }
-      c.fillStyle = 'rgba(255,240,250,.6)';
-      for (let i = 0; i < 6; i++){ const x = ((i*157 + t*25) % (w + 40)) - 20, y = h*(.5 + (i%3)*.1) + Math.sin(t + i)*20; c.save(); c.translate(x, y); c.rotate(t*.5 + i); c.fillRect(-8, -10, 16, 20); c.restore(); }
-    }
-  };
-  function portrait(c, x, y, R, t, talking){
-    c.save(); c.beginPath(); c.arc(x, y, R, 0, 7); c.clip();
-    c.fillStyle = rad(c, x, y - R*.2, R*.1, R*1.2, [[0,'#7a4a2c'],[1,'#2a1810']]); c.fillRect(x - R, y - R, R*2, R*2);
-    c.fillStyle = '#e9e2d4'; c.beginPath(); c.ellipse(x, y + R*1.05, R*.95, R*.6, 0, 0, 7); c.fill();
-    c.fillStyle = '#2d3a55'; c.beginPath(); c.moveTo(x - R*.9, y + R*1.1); c.lineTo(x - R*.3, y + R*.55); c.lineTo(x - R*.12, y + R*1.1); c.fill();
-    c.beginPath(); c.moveTo(x + R*.9, y + R*1.1); c.lineTo(x + R*.3, y + R*.55); c.lineTo(x + R*.12, y + R*1.1); c.fill();
-    c.fillStyle = '#b97c55'; c.fillRect(x - R*.13, y + R*.28, R*.26, R*.3);
-    c.fillStyle = '#c98f63'; c.beginPath(); c.ellipse(x - R*.4, y - R*.02, R*.08, R*.13, 0, 0, 7); c.ellipse(x + R*.4, y - R*.02, R*.08, R*.13, 0, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(x, y - R*.05, R*.4, R*.48, 0, 0, 7); c.fill();
-    c.fillStyle = '#d8d2c8'; c.beginPath(); c.ellipse(x - R*.36, y - R*.22, R*.09, R*.18, .3, 0, 7); c.ellipse(x + R*.36, y - R*.22, R*.09, R*.18, -.3, 0, 7); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(x - R*.1, y - R*.42, R*.14, R*.06, -.3, 0, 7); c.fill();
-    c.strokeStyle = '#4a4a4a'; c.lineWidth = R*.035;
-    for (const sd of [-1,1]){ c.beginPath(); c.arc(x + sd*R*.16, y - R*.08, R*.12, 0, 7); c.stroke(); }
-    c.beginPath(); c.moveTo(x - R*.04, y - R*.08); c.lineTo(x + R*.04, y - R*.08); c.stroke();
-    const bl = Math.sin(t*2.3) > .96 ? .15 : 1;
-    c.fillStyle = '#2a1a12'; for (const sd of [-1,1]){ c.beginPath(); c.ellipse(x + sd*R*.16, y - R*.08, R*.035, R*.035*bl, 0, 0, 7); c.fill(); }
-    c.strokeStyle = '#6b6058'; c.lineWidth = R*.04;
-    for (const sd of [-1,1]){ c.beginPath(); c.moveTo(x + sd*R*.07, y - R*.25); c.lineTo(x + sd*R*.27, y - R*.28); c.stroke(); }
-    const mo = talking ? Math.abs(Math.sin(t*14))*R*.07 : 0;
-    c.fillStyle = '#5a2a20'; c.beginPath(); c.ellipse(x, y + R*.24, R*.09, R*.015 + mo, 0, 0, 7); c.fill();
-    c.fillStyle = '#4b4b4b'; c.beginPath(); c.moveTo(x - R*.24, y + R*.2); c.quadraticCurveTo(x - R*.12, y + R*.06, x, y + R*.13); c.quadraticCurveTo(x + R*.12, y + R*.06, x + R*.24, y + R*.2); c.quadraticCurveTo(x, y + R*.17, x - R*.24, y + R*.2); c.fill();
-    c.fillStyle = '#b97c55'; c.beginPath(); c.ellipse(x, y + R*.02, R*.06, R*.09, 0, 0, 7); c.fill();
-    c.restore();
-    c.strokeStyle = '#ffb83d'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, R - 1.5, 0, 7); c.stroke();
-  }
-  const SCENES = {office, meeting, metro, roof, dream};
+  const SCENES = {office};
 
   function paint(c,w,h,name,t,p,o){
     o = o || {};
     const S = SCENES[name] || office;
     c.save();
-    if (name === 'metro'){ c.translate(w/2, h/2); c.rotate(Math.sin(t*1.4)*.012); c.translate(-w/2, -h/2); c.scale(1.03,1.03); c.translate(-w*.015, -h*.015); }
     S.back(c,w,h,t,p);
-    ghoul(c,w,h,t,p.eyes||0, name === 'roof' ? h*.5 : h*.4, p.ghoul || ({office:'small', meeting:'tie', metro:'metro', roof:'big', dream:'dream'})[name]);
     if (S.mid) S.mid(c,w,h,t,p);
     S.front(c,w,h,t,p);
     c.restore();
-    fog(c,w,h,t,p.fog||0, '150,115,215');
-    cup(c,w,h,t,p.cup||0);
+    haze(c,w,h,t,p.haze||0, '150,115,215');
     post(c,w,h,t,o);
   }
-  return {paint, portrait, ghoul};
+  return {paint};
 })();
 
 </script>
@@ -1388,8 +981,9 @@ const SP = (function(){
 (function(){
   const $ = id => document.getElementById(id);
   document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar');
-  const VERSION = 30;
+  const VERSION = 31;
   const CHANGELOG = [
+    [31, 'بداية جديدة: التقدم القديم اتمسح، والقصة القديمة اتشالت عشان القصة الجديدة جاية قريب. العملة بقت «بايت»، والمستويات والأوضاع ليها أسامي جديدة.'],
     [30, 'قسم جديد في الدفتر اسمه «حكايات البوفيه»: اعمل لعم سيد فنجان بحبّات البُن واسمع حكاياته عن عم صابر. الحبّات اللي بتصرفها مبتنزّلش مستواك ولا بتقفل ألوانك.'],
     [29, 'ألوان أوضح في الضوء: نص أنصع، وحدود وأزرار بتبان حتى في الشمس، والإجابة الصح بتتوهج لحظة.'],
     [28, 'سطر الهدف (والخطوة والأرواح) بقى في نص الشاشة فوق السؤال.'],
@@ -1428,106 +1022,27 @@ const SP = (function(){
     {n:'أخضر', c:'var(--green)'},{n:'أصفر', c:'var(--yellow)'}
   ];
   const MODES = {
-    daily:  {time:40, plus:1.5, minus:3, lvl0:0, rankK:1,  miniAt:15, over:'خلص تحدي النهارده', name:'تحدي النهارده'},
-    classic:{time:40, plus:1.5, minus:3, lvl0:0, rankK:1,  miniAt:15, over:'خلص الفنجان', name:'فنجان'},
-    esp:    {time:20, plus:1,   minus:4, lvl0:2, rankK:.6, miniAt:8,  over:'خلص الإسبريسو', name:'إسبريسو'},
+    daily:  {time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'خلص تحدي النهارده', name:'تحدي النهارده'},
+    classic:{time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'خلص الفحص', name:'فحص كامل'},
+    quick:  {time:20, plus:1,   minus:4, lvl0:2, rankK:.6, over:'خلص الفحص السريع', name:'فحص سريع'},
     surv:   {lives:3,           lvl0:0, rankK:1, over:'الأرواح خلصت', name:'٣ أرواح'},
-    duel:   {time:30, plus:1.5, minus:3, lvl0:0, rankK:.75, miniAt:12, over:'', name:'اتنين على موبايل واحد'},
+    duel:   {time:30, plus:1.5, minus:3, lvl0:0, rankK:.75, over:'', name:'اتنين على موبايل واحد'},
     story:  {time:40, plus:0,   minus:3, lvl0:0, rankK:1, over:'', name:'طور القصة'},
     tut:    {time:0,  plus:0,   minus:0, lvl0:0, rankK:1, over:'', name:'التدريب'}
   };
   const ALL_TYPES = ['color','color','math','math','num','arrow','arrow','odd','odd','reflex','memory','major','major','clock','seq','stations','windows'];
 
-  /* ---------- The story: fog leaks out of the office air conditioning; the ghoul blowing it lives on the roof ---------- */
-  /* dialogue line makers: nar = narrator, say = Uncle Sayed, mgr = the manager, sab = Subat (ghoul voice), gh = narrator line holding a ghoul quote */
-  const nar = t => ({t}), say = t => ({t, who:'sayed'}), mgr = t => ({t, who:'manager'}), sab = t => ({t, who:'sabat', g:1}), gh = t => ({t, g:1});
-  const CHAPTERS = [
-    {id:1, label:'الفصل الأول', name:'المكتب', place:'المكتب', clock:'الساعة ٢ الضهر', recap:null, scene:'office', time:40, target:200, lvl0:0, music:1, minus:3,
-      pool:['color','color','color','math','math','num','num','arrow','clock','clock'], newType:'clock',
-      boss:{name:'غفوة', hp:5, time:25, fav:['color','color','clock','num'], hint:'بيلخبطك في الألوان والساعة. اقرا المطلوب الأول، وبعدين بص على الكلمة.'},
-      sayedPre:['الضباب طالع من فتحات التكييف. طول ما إحنا ماشيين فيه، ركّز ومتسرحش. خليك ورايا.'],
-      choice:{ask:'تسأل عم سيد عن إيه؟', opts:[
-        ['طب ما نكلم حد؟','نقوله إيه؟ التكييف نيّم الشركة؟ محدش هيصدق، ولو جه هينام هو كمان.'],
-        ['هو الضباب ده طبيعي؟','التكييف ده عمره ما اشتغل كويس من عشر سنين. إنه يطلّع حاجة زي دي فجأة؟ لأ، مش طبيعي.']]},
-      intro:['الدور كله نايم على مكاتبه، وضباب بنفسجي خفيف مالي المكان.', 'في آخر الدور، تحت فتحة التكييف، فيه حاجة صغيرة بتتحرك جوه الضباب.'],
-      outro:[nar('الناس بدأت تصحى، والحاجة الصغيرة دخلت فتحة التكييف. صوتها مسموع جوه المجرى وهي طالعة لفوق.'), say('استنى… الشكل ده أنا شفته قبل كده. مش في الحقيقة، مرسوم.'), nar('عم سيد طلّع من درج البوفيه دفتر قديم. في نصه رسمة لنفس الحاجة، وتحتها اسم: غفوة.'), say('ده خط عم صابر، اللي كان في البوفيه قبلي. وكاتب تحت الاسم: «مش بييجي لوحده».'), say('والمدير والجماعة في الاجتماع من ساعة، ومحدش طلع.')]},
-    {id:2, label:'الفصل التاني', name:'اجتماع الساعة ٣', place:'أوضة الاجتماعات', clock:'الساعة ٣ العصر', recap:'اللي فات: الدور صحي، وعم سيد لقى دفتر قديم فيه رسمة الغول. والاجتماع لسه مقفول.', scene:'meeting', time:40, target:290, lvl0:1, music:2, minus:3,
-      pool:['math','math','num','major','major','odd','odd','color','arrow','seq','seq'], newType:'seq',
-      boss:{name:'وَسَن', hp:7, time:25, heal:true, fav:['major','seq','seq','math','num'], hint:'بيرمي أرقام وشرايح ناقصة. خد ثانية وعدّ صح قبل ما تجاوب.'},
-      sayedPre:['كان بيعرض تقرير الربع. نصهم كانوا بينعسوا من غير ضباب أصلًا. بس بص الضباب متجمع حواليه إزاي.', 'في الدفتر صفحة لغول تاني، اسمه ممسوح. ومكتوب تحته: «مش بيبان في الضباب… بيستخبى جوه الناس».'],
-      intro:['الأوضة ضلمة، والبروجكتور واقف على نفس الشريحة من ساعة.', 'الكل نايم على الكراسي، والضباب أتقل حوالين كرسي المدير.'],
-      outro:[nar('المدير فتح عينه، وبص حواليه على الناس اللي لسه بتصحى، وعلى الدخان اللي طالع من السقف.'), mgr('«التكييف فيه حاجة. الكل يخرج من المبنى حالًا، ومحدش يرجع غير لما الفني يكشف عليه بكرة».'), nar('والضباب اللي في الأوضة طلع في فتحة السقف بالراحة، كأن حد فوق بيسحبه.'), say('بص في الدفتر. الاسم اللي كان ممسوح بقى باين: وَسَن. والصفحات اللي بعده متقطعة.'), say('المدير فاكرها عطل في التكييف. بس الموضوع أكبر من كده بكتير.'), say('غفوة هرب لفوق، والضباب ده طلع لفوق. وتكييف الشركة كله طالع من وحدة واحدة على السطح.'), say('بس قبل ما نطلع لحاجة منعرفهاش، لازم نفهم. عم صابر اللي كاتب الدفتر لسه عايش، وساكن جنب آخر محطة في الخط. يلا نروحله.')]},
-    {id:3, label:'الفصل التالت', name:'مترو الساعة ٥', place:'عربية المترو', clock:'الساعة ٥ العصر', recap:'اللي فات: المبنى اتقفل، وانت وعم سيد راكبين المترو رايحين لعم صابر، اللي كتب الدفتر.', scene:'metro', time:40, target:360, lvl0:2, music:3, sway:true, minus:4,
-      pool:['arrow','arrow','reflex','reflex','memory','color','num','odd','math','stations','stations'], newType:'stations',
-      boss:{name:'رُقاد', hp:9, time:26, heal:true, fav:['reflex','arrow','stations','stations'], hint:'بيلعب على سرعتك. في النور استنى الأخضر، وفي المحطات عدّ بهدوء.'},
-      sayedPre:['ده مش غفوة. ده أكبر… ومش في الصفحات اللي فاضلة من الدفتر.'],
-      choice:{ask:'تسأل عم سيد عن إيه؟', opts:[
-        ['هو جه هنا إزاي؟','مجاش لوحده. حد بعته ورانا.'],
-        ['يعني فيه غيره؟','لو فيه اتنين، يبقى فيه تالت. ركّز دلوقتي ومتعدّيش محطتك.']]},
-      intro:['المترو زحمة. وفي نص الطريق بدأ يطلع ضباب بنفسجي من آخر العربية.', 'هنا مفيش تكييف شركة… وفيه حاجة قاعدة في الركن.'],
-      outro:[gh('الغول رجع لحد باب العربية، وقبل ما الباب يقفل قال: «قولوا لصابر إن رُقاد لسه فاكره… وإن سُبات صحي».'), say('ده عارف إحنا رايحين لمين. يبقى صابر قابله قبل كده، وصفحته كانت من اللي اتقطعوا.'), say('عم صابر ساب الشغل من ٢٥ سنة فجأة، ومحدش عرف ليه. ونفس السنة دي رفض يدخّل تكييف للبوفيه. يعني اللي بيحصل ده حصل قبل كده.'), nar('نزلتوا في آخر محطة، ومشيتوا لحد بيت عم صابر. خبطتوا كتير، ومحدش فتح.'), nar('جار في الدور اللي تحت قالكم إن عم صابر مسافر بقاله أيام، ومحدش يعرف راح فين.'), say('الفني طالع السطح الصبح بدري لوحده. لو سُبات صحي فعلًا، الراجل ده هينام فوق ومحدش هيحس بيه.'), say('هنرجع الشركة بالليل، ونطلع قبله. ومعايا مفتاح السطح من أيام عم صابر.')]},
-    {id:4, label:'الفصل الأخير', name:'السطح', place:'السطح', clock:'الساعة ١١ بالليل', recap:'اللي فات: رُقاد قال إن سُبات صحي، وعم صابر مش في بيته. والفني طالع السطح الصبح بدري.', scene:'roof', time:40, target:430, lvl0:3, music:4, final:true, minus:4,
-      pool:ALL_TYPES.concat(['windows','windows']), newType:'windows',
-      boss:{name:'سُبات', known:true, hp:11, time:30, heal:true, fav:null, hint:'بيستخدم كل الأنواع مع بعض. «تجميد» لما الوقت يقل، و«درع» قبل الأسئلة اللي بتلخبطك.'},
-      sayedPre:['آخر صفحة في الدفتر نصها متقطع، ومفيش فيها غير كلمة واحدة باينة: سُبات. روح انت، وأنا هفضل جنب الباب.'],
-      intro:['سطح الشركة الساعة ١١ بالليل. هادي، ومفيش غير صوت التكييف.', 'بس الصوت ده مش صوت موتور. فيه حاجة كبيرة قاعدة جنب الوحدة، وكل نَفَس بيطلع منها ضباب.'],
-      outro:[nar('سُبات هدي ونام نوم تقيل، والضباب وقف.'), say('الضباب وقف، بس سُبات لسه نايم. وطول ما هو نايم هنا، ممكن يرجع في أي لحظة.')]},
-    {id:5, label:'الفصل السري', name:'جوه الحلم', place:'الحلم', clock:'الساعة؟ مفيش ساعة هنا', recap:'اللي فات: سُبات نام فوق السطح، وطول ما هو نايم الضباب ممكن يرجع.', scene:'dream', time:40, target:500, lvl0:3, music:5, secret:true, minus:4, speed:1.15, dreamy:true,
-      pool:ALL_TYPES.concat(['memory']),
-      boss:{name:'سُبات', known:true, hp:12, time:30, heal:true, fav:['memory','memory','odd','major','color'], hint:'الوقت هنا أسرع، والأسئلة بتعتمد على الذاكرة. قول الألوان في سرك وهي بتنوّر.'},
-      sayedPre:['متنامش جوه الحلم، عشان مش هتعرف تطلع. صحّيه وارجع.'],
-      intro:['الضباب اللي حواليه تقّل عينك. غمّضت ثانية… وفتحتها جوه حلمه.', 'نفس الشركة. الموظفين كلهم على مكاتبهم، عينهم مفتوحة على الشاشات، ومحدش بيتحرك.'],
-      outro:[gh('سُبات فتح عينه، وبصلك كتير، وبعدين قال: «انتو فاكرين إني أنا اللي بنيّمكم؟»'), sab('«أنا مبعملش ضباب من عندي. أنا بتنفّس اللي في المكان. والمكان ده مليان تعب».'), sab('«صابر فهم ده من ٢٥ سنة. عشان كده مشي».'), nar('فتحت عينك على السطح. عم سيد واقف جنبك، ومكان سُبات بقى فاضي.')]}
-  ];
-  const SECRET_STARS = 10;
-  /* The old notebook (Uncle Sayed found it in the buffet drawer): story pages that unlock as you progress */
-  const STRAYS = ['نَعسة','هَجعة','نُعاس','كَرى','خُمول','قَيلولة'];
-  /* ---------- The old notebook (v18): pages with parts. A part shows when its condition holds; unseen parts get a red dot ---------- */
-  const NB_SECS = [['fog','الضباب'],['ppl','الناس'],['gh','الغيلان'],['stray','الشاردين'],['torn','الصفحة المتقطعة'],['tales','حكايات البوفيه']];
-  const nbCh = n => () => !!story.stars[n];
-  const nbIntro = () => !!store.get('fawwa2-intro');
-  const NB = [
-    {id:'fog', sec:'fog', t:'ضباب النعاس', when:'شوف المقدمة', open:nbIntro, parts:[{k:'t', w:'text', x:'ضباب بنفسجي طالع من التكييف. اللي بيشمّه بينام في دقايق، والطريقة الوحيدة إنك تفضل صاحي إن دماغك تفضل شغالة.'}]},
-    {id:'ac', sec:'fog', t:'التكييف المركزي', when:'خلّص الفصل الأخير', open:nbCh(4), parts:[{k:'t', w:'text', x:'كل فتحات الشركة طالعة من وحدة واحدة على السطح، وجنبها كان قاعد سُبات.'}]},
-    {id:'sayed', sec:'ppl', t:'عم سيد', when:'شوف المقدمة', open:nbIntro, parts:[{k:'t', w:'text', x:'بتاع البوفيه من تلاتين سنة. البوفيه هو المكان الوحيد في الشركة اللي مفيهوش تكييف.'}]},
-    {id:'saber', sec:'ppl', t:'عم صابر', when:'خلّص الفصل التالت', open:nbCh(3), parts:[{k:'t', w:'text', x:'كان في البوفيه قبل عم سيد. ساب الشغل من ٢٥ سنة فجأة، ورفض قبلها يدخّل تكييف للبوفيه.'}]},
-    {id:'mgr', sec:'ppl', t:'المدير', when:'خلّص الفصل التاني', open:nbCh(2), parts:[{k:'t', w:'pencil', x:'صحي ومفتكرش أي حاجة. قال عطل في التكييف، وطلّع الكل برّه.'}]},
-    {id:'b1', sec:'gh', t:'غفوة', when:'خلّص الفصل الأول', open:nbCh(1), art:'small', ch:1, parts:[
-      {k:'s', w:'saber', x:'«أول واحد بيطلع. صغير وسريع، ومش بييجي لوحده».'},
-      {k:'n', w:'pencil', x:'شفته النهارده. كان عنده حق، مجاش لوحده.', ok:nbCh(2)},
-      {k:'w', w:'weak'}]},
-    {id:'b2', sec:'gh', t:'وَسَن', when:'خلّص الفصل التاني', open:nbCh(2), art:'tie', ch:2, parts:[
-      {k:'s', w:'saber', x:'«مش بيبان في الضباب. بيستخبى جوه الناس».'},
-      {k:'w', w:'weak'}]},
-    {id:'b3', sec:'gh', t:'رُقاد', when:'خلّص الفصل التالت', open:nbCh(3), art:'metro', ch:3, parts:[
-      {k:'n', w:'pencil', x:'مش في الصفحات اللي فاضلة. يمكن كان في اللي اتقطعوا. قابلناه في المترو، وكان عارف إحنا رايحين لمين.'},
-      {k:'w', w:'weak'}]},
-    {id:'b4', sec:'gh', t:'سُبات', when:'خلّص الفصل التالت', open:nbCh(3), art:'big', ch:4, torn:1, rev:nbCh(4), parts:[
-      {k:'t', w:'text', x:'نص الصفحة متقطع، ومفيش غير الاسم.'},
-      {k:'w', w:'weak', ok:nbCh(4)},
-      {k:'d', w:'ghq', h:'سُبات في الحلم', x:'«أنا مبعملش ضباب من عندي. أنا بتنفّس اللي في المكان».', ok:nbCh(5)},
-      {k:'w5', w:'weak', ch:5, h:'في الحلم', ok:nbCh(5)}]},
-    ...STRAYS.map((n, i) => ({id:'st' + i, sec:'stray', t:n, when:'اطرده في الأوضاع السريعة', open:() => !!nbStray[n], art:'small', parts:[{k:'t', w:'pencil', x:['خفيف. بيطلع لما حد يسند راسه على إيده.','بيحب الهدوء. أول ما الدور يسكت، يطلع.','أخفهم. ثانية واحدة وتلاقي عينك اتقفلت.','تقيل وبطيء. بس لو قعد جنبك، مش هتقوم.','مبينيّمش. بيخليك صاحي ومش قادر تعمل حاجة.','بيطلع بعد الغدا على طول، ومبيقعدش كتير.'][i]}]})),
-    {id:'torn', sec:'torn', t:'صفحة سُبات', when:'اجمع ٣ نجوم', open:() => totalStars() >= 3, torn:1, frag:1, parts:[
-      {k:'f3', n:3, w:'saber', x:'«سُبات مش زيهم. مبيطلعش يدوّر على حد، بيستنى».', ok:() => totalStars() >= 3},
-      {k:'f6', n:6, w:'saber', x:'«بيصحى لما المكان يتقل. والمكان ده كل سنة بيتقل أكتر».', ok:() => totalStars() >= 6},
-      {k:'f9', n:9, w:'saber', x:'«رفضت التكييف في البوفيه. لازم يفضل في الشركة مكان واحد الهوا فيه بتاعنا».', ok:() => totalStars() >= 9},
-      {k:'f12', n:12, w:'saber', x:'«ده مش أول مبنى. ومش هيبقى آخر واحد».', ok:() => totalStars() >= 12}]}
-    ,...[
-      ['tl1','الحكاية الأولى','ليه كان بيقفل الشباك الساعة ٢؟','«عم صابر كان بيقفل شباك البوفيه كل يوم الساعة ٢ بالظبط. كنا فاكرينه بيكره الدوشة».',500,1,'خلّص الفصل الأول'],
-      ['tl2','الحكاية التانية','إيه أول حاجة قالها لعم سيد؟','«أول يوم ليّا في الشركة، قالي: البوفيه ده بيتك. أي حاجة تحصل برّه، ادخل هنا واقفل الباب».',1000,1,'خلّص الفصل الأول'],
-      ['tl3','الحكاية التالتة','ليه مسابش الفني لحظة؟','«مرة المدير جاب فني يكشف على التكييف. عم صابر فضل واقف جنبه فوق السطح لحد ما خلص، ومرضيش يسيبه لحظة».',1500,2,'خلّص الفصل التاني'],
-      ['tl4','الحكاية الرابعة','إزاي مفتاح السطح وصل لعم سيد؟','«يوم ما ساب الشغل، مسلّمش على حد. ساب على ترابيزة البوفيه الدفتر… ومفتاح السطح».',2000,3,'خلّص الفصل التالت'],
-      ['tl5','الحكاية الخامسة','إزاي عم سيد عرف مكان صابر؟','«من كام سنة شفته صدفة في المترو. سألته ماله، قالي: لما تحتاجني، هتعرف مكاني».',3000,4,'خلّص الفصل الأخير']
-    ].map(([id, n, t, x, price, ch, when], i) => ({id, sec:'tales', tale:i, n, t, x, price, when, open:nbCh(ch), parts:[]}))
-  ];
-  const PROLOGUE = [
-    {t:'بعد الغدا بنص ساعة. انت في البوفيه مع عم سيد، مستني فنجانك.', p:{fog:0, sleep:0, cup:0, eyes:0}},
-    {t:'فجأة بدأ يطلع من فتحات التكييف ضباب بنفسجي خفيف.', p:{fog:.45, sleep:.2, cup:0, eyes:0}},
-    {t:'في دقايق، الموظفين ناموا على مكاتبهم واحد ورا التاني.', p:{fog:.55, sleep:1, cup:0, eyes:0}},
-    {t:'مفضلش صاحي غيرك انت وعم سيد.', p:{fog:.5, sleep:1, cup:1, eyes:0}},
-    {who:'sayed', t:'البوفيه مفيهوش تكييف، عشان كده إحنا صاحيين. بس برّه الضباب مالي الدور، ولو طلعنا لازم دماغنا تفضل شغالة.', p:{fog:.5, sleep:1, cup:1, eyes:0}}
-  ];
+  /* ---------- Story mode: the engine is kept, the data is empty until story v4 (FW-C08b). STORY_ON = false keeps every entry closed ---------- */
+  const STORY_ON = false;
+  /* chapter = {id, label, name, place, clock, recap, scene, time, target, lvl0, music, minus, pool, newType, final, secret,
+     boss:{name, hp, time, heal, fav, hint, known}, intro:[text], pre:[text or {who, t}], choice:{ask, opts:[[mine, reply]]}, outro:[{who, t}]} */
+  const CHAPTERS = [];
+  const SECRET_STARS = 16;
+  /* Speakers for the dialogue engine: id -> [shown name, box style 'talk' or 'other']. Filled with story v4 (FW-C08b) */
+  const SPEAKERS = {};
+  /* ---------- Notebook (v23 template kept): sections [key, title] and pages with parts. Empty until FW-C11 ---------- */
+  const NB_SECS = [];
+  const NB = [];
   const SKIN_WORD = 'ألوان';
   const NAMES = {color:'الألوان', math:'الحساب', num:'الأرقام', arrow:'الأسهم', odd:'المربع المختلف', reflex:'رد الفعل', memory:'الذاكرة', major:'أنهي لون أكتر', clock:'الساعة', seq:'الرقم الناقص', stations:'المحطات', windows:'الشبابيك'};
   const TIPS = {
@@ -1547,23 +1062,11 @@ const SP = (function(){
     combo:['الكومبو','٤ صح ورا بعض ونقطك بتتضاعف. أي غلطة ترجّعه لأول.'],
     bonus:['سؤال الوقت','الكارت اللبني اللي فوقه شريط بيخلص: جاوب صح قبل الشريط وتكسب ثواني زيادة.'],
     golden:['سؤال دهب','الكارت الدهبي نقطه ×٣. ركّز فيه.'],
-    fever:['وضع النار','١٢ صح ورا بعض! ٦ ثواني نقطك مضاعفة، وضربتك للغول كمان.'],
-    fight:['معركة الغول','كل إجابة صح بتضربه ضربة. الدهب ووضع النار بضربتين.\nاطرده قبل ما الوقت يخلص. الغلط بياكل من وقتك بس.']
+    fever:['وضع النار','١٢ صح ورا بعض! ٦ ثواني نقطك مضاعفة، وضربتك للقفل كمان.'],
+    fight:['معركة القفل','كل إجابة صح بتكسر جزء منه. الدهب ووضع النار بضعف.\nافتحه قبل ما الوقت يخلص. الغلط بياكل من وقتك بس.']
   };
-  const TYPE_TIPS = {
-    color:'الألوان لخبطتك شوية. اقرا المطلوب الأول، وبعدين بص على الكلمة. الكلمة بتكدب والحبر لأ… أو العكس، حسب السؤال.',
-    math:'الحساب كان أضعف حاجة. مش لازم تحسب كله: بص على آخر رقم في الناتج الأول، وهتعرف بسرعة لو غلط.',
-    num:'في الأرقام، قارن العشرات الأول. لو زي بعض، قارن الآحاد. زي ما بتقارن الأسعار في السوبر ماركت بالظبط.',
-    arrow:'الأسهم بتخدعك بلونها. انسى اللون خالص، وركّز في «نفس» ولا «عكس».',
-    odd:'المربع المختلف بيبان أسرع لو بصيت على الشبكة كلها مرة واحدة، مش مربع مربع.',
-    major:'في «أنهي لون أكتر»، عدّ اللونين اللي شكلهم كتير بس، وسيب الباقي.',
-    memory:'في الذاكرة، قول الألوان في سرك وهي بتنوّر: أحمر، أزرق، أحمر… بتفرق جدا.',
-    reflex:'في رد الفعل، متدوسش وهي حمرا. الأحمر معناه استنى، حتى في الإشارة.',
-    clock:'في الساعة، العقرب القصير هو الساعات. ولو الطويل عند ٣ يبقى ربع، وعند ٦ يبقى نص. أنا بقالي ٣٠ سنة بقراها كده.',
-    seq:'في الرقم الناقص، شوف الفرق بين أول رقمين، وكمّل بيه. الأرقام دي أنضف من أي تقرير شفته في الشركة.',
-    stations:'في المحطات، عدّ النقط اللي بينك وبين محطتك، ومتعدّش المحطة اللي انت واقف فيها.',
-    windows:'في الشبابيك، متعدّهاش واحد واحد. بص عليهم كمجموعات: اتنين واتنين وواحد.'
-  };
+  /* Advice per question type after a round (old lines removed; new ones come with FW-C09) */
+  const TYPE_TIPS = {};
 
   const TUT = [
     {intro:true, coach:['أهلا بيك في التدريب','هنجرب كل نوع سؤال مرة واحدة. مفيش وقت ومفيش خسارة، ولو غلطت هتجرب تاني لحد ما تفهمه.']},
@@ -1572,12 +1075,12 @@ const SP = (function(){
     {type:'math', coach:TIPS.math}, {type:'num', coach:TIPS.num}, {type:'arrow', coach:TIPS.arrow},
     {type:'odd', coach:TIPS.odd}, {type:'major', coach:TIPS.major}, {type:'memory', coach:TIPS.memory}, {type:'reflex', coach:TIPS.reflex},
     {power:true, coach:['القدرات الخاصة','تحت الأسئلة بتظهر قدرات بتساعدك:\n«تجميد» بيوقف الوقت ٥ ثواني، «تخطي» بيعدّي سؤال صعب، و«درع» بيحميك من غلطة.\nبتبدأ كل جولة بواحدة، وكل ٨ إجابات صح ورا بعض بتكسبك واحدة كمان.\nجرّب دلوقتي: دوس على «تجميد».']},
-    {fight:true, coach:['الغول','في آخر كل فصل من القصة بيطلعلك غول ليه شريط صحة، ولازم تطرده عشان تعدّي. كل إجابة صح بتضربه ضربة. جرّب على غول تدريب صحته ٣.']},
-    {done:true, coach:['انت جاهز!','كده عرفت كل حاجة. هنروح على الفصل الأول من القصة. ولو نسيت حاجة، هتلاقي «إزاي تلعب» في الصفحة الرئيسية.']}
+    {fight:true, coach:['القفل','القفل ليه شريط صحة، وكل إجابة صح بتكسر جزء منه. جرّب على قفل تدريب صحته ٣.']},
+    {done:true, coach:['انت جاهز!','كده عرفت كل حاجة. يلا على أول جولة. ولو نسيت حاجة، هتلاقي «إزاي تلعب» في الصفحة الرئيسية.']}
   ];
   const ACH = [
     ['tut','أول خطوة','خلّص التدريب'],
-    ['first','أول فنجان','العب أول جولة'],
+    ['first','أول فحص','العب أول جولة'],
     ['fever','ولّعت','ادخل وضع النار'],
     ['combo25','نار مستمرة','كومبو ٢٥ ورا بعض'],
     ['perfect','من غير غلطة','١٥ إجابة أو أكتر ودقة ١٠٠٪'],
@@ -1587,27 +1090,23 @@ const SP = (function(){
     ['s1000','الألفية','١٠٠٠ نقطة في جولة'],
     ['surv30','بسبع أرواح','٣٠ صح في وضع الأرواح'],
     ['streak3','مواظب','تحدي النهارده ٣ أيام ورا بعض'],
-    ['games20','مدمن قهوة','العب ٢٠ جولة'],
+    ['games20','مدمن فحص','العب ٢٠ جولة'],
     ['golden','إيد دهب','جاوب ٥ أسئلة دهب صح'],
     ['bonus5','ملك الوقت','اكسب ٥ أسئلة وقت'],
     ['duel','ماتش ودّي','العب أول ماتش اتنين'],
-    ['boss','طارد الغول','اطرد أول غول'],
-    ['boss10','صياد الغيلان','اطرد ١٠ غيلان'],
-    ['missions','يوم كامل','اخلص مهمات يوم كامل'],
-    ['ch1','الدور صحي','خلّص الفصل الأول'],
-    ['story','بطل الصحيان','خلّص الفصل الأخير'],
-    ['stars12','كامل الكمال','٣ نجوم في الفصول الأربعة'],
-    ['secret','جوه الحلم','افتح الفصل السري'],
-    ['dream','صحّيت الغول','خلّص الفصل السري']
+    ['missions','يوم كامل','اخلص مهمات يوم كامل']
   ];
+  /* Color skins [id, name, price in lifetime bytes, bg, accent]. The picker stays hidden until FW-C09 builds the new looks */
+  const SKINS_ON = false;
   const SKINS = [
-    ['espresso','إسبريسو', 0, '#120b08', '#ffb83d'],
-    ['milk','شاي بلبن', 2000, '#efe2cf', '#8f4900'],
-    ['turk','قهوة تركي', 5000, '#1e0f0c', '#eb9c80'],
-    ['mint','شاي بالنعناع', 9000, '#0f1c18', '#5fd3a0'],
+    ['base','الشاشة السودا', 0, '#120b08', '#ffb83d'],
+    ['day','نور المكتب', 2000, '#efe2cf', '#8f4900'],
+    ['red','إنذار أحمر', 5000, '#1e0f0c', '#eb9c80'],
+    ['green','الشاشة الخضرا', 9000, '#0f1c18', '#5fd3a0'],
     ['night','ليل القاهرة', 15000, '#0d0f1e', '#ff84bf']
   ];
-  const TITLES = ['زبون جديد','زبون دايم','صبي القهوجي','قهوجي تحت التمرين','قهوجي','قهوجي محترف','ريّس القهوة','معلم القهوة','أسطورة البُن'];
+  /* level titles follow a security career path (story v4); thresholds unchanged (lvlAt) */
+  const TITLES = ['متدرّب','دعم فني','محلل مبتدئ','محلل أمن','صايد ثغرات','مهندس أمن','خبير أمن','رئيس فريق الأمن','أسطورة السايبر'];
   const POW = {freeze:['تجميد','يوقف الوقت ٥ ثواني'], skip:['تخطي','يعدّي السؤال ده'], shield:['درع','يحميك من غلطة']};
   const MISSIONS = [
     {id:'combo10', t:'اعمل كومبو ١٠', g:10, k:'max', f:s=>s.maxCombo, r:150},
@@ -1618,11 +1117,9 @@ const SP = (function(){
     {id:'color10', t:'جاوب ١٠ أسئلة ألوان صح', g:10, k:'sum', f:s=>(s.by.color||{}).ok||0, r:150},
     {id:'math8', t:'جاوب ٨ أسئلة حساب صح', g:8, k:'sum', f:s=>(s.by.math||{}).ok||0, r:150},
     {id:'odd6', t:'لاقي المربع المختلف ٦ مرات', g:6, k:'sum', f:s=>(s.by.odd||{}).ok||0, r:150},
-    {id:'boss1', t:'اطرد أي غول مرة', g:1, k:'sum', f:s=>s.bossWins, r:300},
     {id:'gold3', t:'جاوب ٣ أسئلة دهب صح', g:3, k:'sum', f:s=>s.goldRight, r:250},
     {id:'power2', t:'استخدم قدرتين خاصتين', g:2, k:'sum', f:s=>s.powerUsed, r:120},
     {id:'games3', t:'العب ٣ جولات', g:3, k:'sum', f:()=>1, r:150},
-    {id:'story1', t:'العب فصل من القصة', g:1, k:'sum', f:s=>s.mode==='story'?1:0, r:150},
     {id:'daily', t:'العب تحدي النهارده', g:1, k:'sum', f:s=>s.mode==='daily'?1:0, r:150}
   ];
   let mode = 'classic', st = null, raf = 0, last = 0, duel = null, chapter = null, retryCp = null;
@@ -1643,6 +1140,10 @@ const SP = (function(){
     put(k,v){ store.set(k, JSON.stringify(v)); },
     keys(){ const ks = new Set(Object.keys(MEM).filter(k => k.startsWith('fawwa2-'))); try { if (LS) for (let i = 0; i < LS.length; i++){ const k = LS.key(i); if (k && k.startsWith('fawwa2-')) ks.add(k); } } catch(e){} return [...ks]; }
   };
+  /* Save format 2 (v31 clean slate): every save from before the story-v4 rework is deleted once, on the first load of v31.
+     Exports and the cloud copy carry fmt; anything older is not loaded. */
+  const SAVE_FMT = 2;
+  if (store.get('fawwa2-fmt') !== String(SAVE_FMT)){ for (const k of store.keys()) store.remove(k); store.set('fawwa2-fmt', String(SAVE_FMT)); }
   function snapshotKeys(){
     const o = {}, today = 'fawwa2-best-daily-' + dayKey();
     for (const k of store.keys()){
@@ -1660,7 +1161,7 @@ const SP = (function(){
     if (json === CL.lastJson) return;
     CL.busy = true;
     const at = +store.get('fawwa2-savedAt') || Date.now();
-    try { await CL.ref.set({v:1, at, version:VERSION, keys}); CL.lastJson = json; setSaveStatus('cloud'); }
+    try { await CL.ref.set({v:SAVE_FMT, fmt:SAVE_FMT, at, version:VERSION, keys}); CL.lastJson = json; setSaveStatus('cloud'); }
     catch(e){
       if (e && (e.code === 'unavailable' || e.code === 'resource_exhausted')) setTimeout(() => cloudDirty(true), 2500 + Math.random()*1500);
       else { CL.ready = false; setSaveStatus(e && e.code === 'invalid_argument' ? 'readonly' : 'error'); }
@@ -1675,10 +1176,9 @@ const SP = (function(){
       const a = loc[k], b = cl[k];
       if (a == null){ out[k] = b; continue; } if (b == null){ out[k] = a; continue; }
       if (k.startsWith('fawwa2-best')) out[k] = String(Math.max(+a || 0, +b || 0));
-      else if (k === 'fawwa2-nb-seen' || k === 'fawwa2-nb-strays') out[k] = JSON.stringify(Object.assign({}, J(a), J(b)));
-      else if (k === 'fawwa2-tales') out[k] = JSON.stringify({bought: Object.assign({}, J(a).bought, J(b).bought)});
+      else if (k === 'fawwa2-nb-seen') out[k] = JSON.stringify(Object.assign({}, J(a), J(b)));
       else if (k === 'fawwa2-tips' || k === 'fawwa2-ach') out[k] = JSON.stringify(Object.assign({}, J(a), J(b), cloudNewer ? J(b) : J(a)));
-      else if (k === 'fawwa2-tut' || k === 'fawwa2-intro') out[k] = a === '1' || b === '1' ? '1' : a;
+      else if (k === 'fawwa2-tut' || k === 'fawwa2-welcomed') out[k] = a === '1' || b === '1' ? '1' : a;
       else if (k === 'fawwa2-story'){
         const x = J(a), y = J(b), m = {open: Math.max(x.open || 1, y.open || 1), stars:{}, crit:{}, seen: Object.assign({}, x.seen, y.seen), met: Object.assign({}, x.met, y.met)};
         for (const id of new Set(Object.keys(x.stars || {}).concat(Object.keys(y.stars || {})))) m.stars[id] = Math.max((x.stars || {})[id] || 0, (y.stars || {})[id] || 0);
@@ -1697,10 +1197,11 @@ const SP = (function(){
     if (changed){ MEM['fawwa2-savedAt'] = String(Date.now()); try { LS && LS.setItem('fawwa2-savedAt', MEM['fawwa2-savedAt']); } catch(e){} reloadState(true); cloudDirty && cloudDirty(); }
     return changed;
   }
-  function exportSave(){ return JSON.stringify({game:'fawwa2', v:1, version:VERSION, at:Date.now(), keys:snapshotKeys()}); }
+  function exportSave(){ return JSON.stringify({game:'fawwa2', fmt:SAVE_FMT, v:SAVE_FMT, version:VERSION, at:Date.now(), keys:snapshotKeys()}); }
   function importSave(text){
     let d; try { d = JSON.parse(text); } catch(e){ return 'bad'; }
     if (!d || d.game !== 'fawwa2' || !d.keys || typeof d.keys !== 'object') return 'bad';
+    if (d.fmt !== SAVE_FMT) return 'old';
     const clean = {}; for (const [k, v] of Object.entries(d.keys)) if (typeof v === 'string' && k.startsWith('fawwa2-')) clean[k] = v;
     if (!Object.keys(clean).length) return 'bad';
     applyKeys(clean, true); return 'ok';
@@ -1716,7 +1217,7 @@ const SP = (function(){
       const localAt = +store.get('fawwa2-savedAt') || 0;
       if (snap.exists){
         const d = snap.data() || {};
-        if (d.keys && typeof d.keys === 'object'){
+        if (d.fmt === SAVE_FMT && d.keys && typeof d.keys === 'object'){
           const clean = {}; for (const [k, v] of Object.entries(d.keys)) if (typeof v === 'string' && k.startsWith('fawwa2-')) clean[k] = v;
           const merged = mergeSave(snapshotKeys(), clean, (d.at || 0) > localAt);
           let changed = false;
@@ -1740,32 +1241,30 @@ const SP = (function(){
     el.dataset.state = s;
     const sn = $('saveNow'); if (sn) sn.hidden = !(s === 'cloud' || s === 'error');
   }
-  if (!store.get('fawwa2-best-classic') && store.get('fawwa2-best')) store.set('fawwa2-best-classic', store.get('fawwa2-best'));
   const pad2 = n => String(n).padStart(2,'0');
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
   const bestKey = m => m === 'daily' ? 'fawwa2-best-daily-' + dayKey() : 'fawwa2-best-' + m;
   const getBest = m => +store.get(bestKey(m)) || 0;
-  const DEF_PROF = () => ({games:0, right:0, answered:0, streak:0, lastDaily:'', bestCombo:0, beans:0, golds:0, bosses:0, bonus:0, hist:[]});
+  const DEF_PROF = () => ({games:0, right:0, answered:0, streak:0, lastDaily:'', bestCombo:0, bytes:0, golds:0, bosses:0, bonus:0, hist:[]});
   const DEF_SET = () => ({music:70, sfx:90, vib:true, fx:'full', text:'normal', tips:true});
-  let prof, ach, story, SET, muted, TIPSEEN, skin, nbSeen, nbStray, nbReady = false, tales = {bought:{}};
+  let prof, ach, story, SET, muted, TIPSEEN, skin, nbSeen, nbReady = false;
   function loadAll(){
     prof = Object.assign(DEF_PROF(), store.json('fawwa2-profile', {}));
     ach = store.json('fawwa2-ach', {});
     nbReady = false;
-    tales = store.json('fawwa2-tales', {}); if (!tales.bought || typeof tales.bought !== 'object') tales.bought = {};
     story = Object.assign({open:1, stars:{}, crit:{}, seen:{}, met:{}}, store.json('fawwa2-story', {}));
     if (!story.seen) story.seen = {}; if (!story.met) story.met = {};
     if (!story.crit) story.crit = {};
     SET = Object.assign(DEF_SET(), store.json('fawwa2-settings', {}));
     muted = store.get('fawwa2-muted') === '1';
     TIPSEEN = store.json('fawwa2-tips', {});
-    skin = store.get('fawwa2-skin') || 'espresso';
+    skin = store.get('fawwa2-skin') || 'base';
   }
   loadAll();
   const tutDone = () => store.get('fawwa2-tut') === '1' || prof.games > 0 || Object.keys(story.stars).length > 0;
   function reloadState(rerender){
     loadAll();
-    applySkin(SKINS.some(x => x[0] === skin && prof.beans >= x[2]) ? skin : 'espresso');
+    applySkin(SKINS_ON && SKINS.some(x => x[0] === skin && prof.bytes >= x[2]) ? skin : 'base');
     applySettings();
     if (rerender && !(st && (st.running || st.starting)) && $('cine').hidden){
       const vis = SCREENS.find(s => !$(s).hidden);
@@ -1773,9 +1272,8 @@ const SP = (function(){
     }
   }
   const saveProf = () => store.put('fawwa2-profile', prof);
-  /* prof.beans = everything ever earned (level and skins). Balance = earned minus what the buffet tales cost */
-  const spentBeans = () => Object.values(tales.bought).reduce((a, v) => a + (+v || 0), 0);
-  const balance = () => Math.max(0, (prof.beans || 0) - spentBeans());
+  /* prof.bytes = everything ever earned (level and skins); nothing is spent */
+  const balance = () => prof.bytes || 0;
   const seenTip = k => !!TIPSEEN[k];
   const markTip = k => { TIPSEEN[k] = 1; store.put('fawwa2-tips', TIPSEEN); };
 
@@ -1928,23 +1426,23 @@ const SP = (function(){
        bass:[[0,0,6],[8,4,6]], pad:[0,2,4],
        A:[[0,4,2],[2,5,2],[4,4,2],[6,2,2],[8,1,6],[16,2,2],[18,4,2],[20,5,2],[22,7,4],[26,5,2],[28,4,4]],
        B:[[0,7,3],[4,8,2],[6,7,2],[8,5,4],[12,4,4],[16,5,2],[18,4,2],[20,2,2],[22,1,2],[24,0,8]]},
-    1:{name:'المكتب', root:146.83, scale:'hijaz', bpm:100, rh:'D.Tk..T.D.k.T.k.', rhB:'D.TkD.TkD.TkT.Tk', lead:'pluck', lead2:'nay',
+    1:{name:'لحن ١', root:146.83, scale:'hijaz', bpm:100, rh:'D.Tk..T.D.k.T.k.', rhB:'D.TkD.TkD.TkT.Tk', lead:'pluck', lead2:'nay',
        bass:[[0,0,4],[6,0,2],[8,4,4],[14,3,2]], pad:[0,2,4],
        A:[[0,4,2],[2,5,1],[3,4,1],[4,2,2],[6,4,2],[8,5,4],[12,4,2],[14,2,2],[16,1,2],[18,2,1],[19,4,1],[20,5,2],[22,4,2],[24,2,4],[28,0,4]],
        B:[[0,7,2],[2,6,2],[4,5,2],[6,4,2],[8,5,2],[10,4,2],[12,2,4],[16,4,2],[18,5,2],[20,7,2],[22,8,2],[24,7,4],[28,4,4]]},
-    2:{name:'الاجتماع', root:164.81, scale:'nahawand', bpm:90, rh:'D...T...D.D.T...', rhB:'D.T.D.TkD.D.T.Tk', lead:'pizz', lead2:'nay', extra:'clock',
+    2:{name:'لحن ٢', root:164.81, scale:'nahawand', bpm:90, rh:'D...T...D.D.T...', rhB:'D.T.D.TkD.D.T.Tk', lead:'pizz', lead2:'nay', extra:'clock',
        bass:[[0,0,2],[4,2,2],[8,4,2],[12,5,2]], pad:[0,2,4],
        A:[[0,0,1],[2,2,1],[4,3,1],[6,4,1],[8,3,2],[12,2,2],[16,0,1],[18,2,1],[20,3,1],[22,5,1],[24,4,4],[30,6,2]],
        B:[[0,7,1],[2,6,1],[4,5,1],[6,4,1],[8,3,2],[10,4,2],[12,2,4],[16,3,1],[18,2,1],[20,1,1],[22,0,1],[24,-1,4],[28,0,4]]},
-    3:{name:'المترو', root:196, scale:'kurd', bpm:116, rh:'D..kT.k.D.kkT.k.', rhB:'D.kkT.kkD.kkT.TT', lead:'nay', lead2:'pluck', extra:'chug',
+    3:{name:'لحن ٣', root:196, scale:'kurd', bpm:116, rh:'D..kT.k.D.kkT.k.', rhB:'D.kkT.kkD.kkT.TT', lead:'nay', lead2:'pluck', extra:'chug',
        bass:[[0,0,1],[2,0,1],[4,4,1],[6,0,1],[8,0,1],[10,0,1],[12,4,1],[14,3,1]], pad:[0,2,4],
        A:[[0,4,1],[1,5,1],[2,4,1],[3,2,1],[4,4,2],[6,7,2],[8,6,1],[9,5,1],[10,4,1],[11,2,1],[12,1,2],[14,0,2],[16,4,1],[17,5,1],[18,4,1],[19,2,1],[20,4,2],[22,7,2],[24,8,2],[26,7,2],[28,6,4]],
        B:[[0,7,2],[2,9,2],[4,8,2],[6,7,2],[8,6,2],[10,5,2],[12,4,4],[16,5,2],[18,4,2],[20,3,2],[22,2,2],[24,1,2],[26,2,2],[28,0,4]]},
-    4:{name:'السطح', root:130.81, scale:'hijaz', bpm:104, rh:'D.T...D.D...T...', rhB:'D.TkD.D.D.TkT.Tk', lead:'brass', lead2:'nay', extra:'boom',
+    4:{name:'لحن ٤', root:130.81, scale:'hijaz', bpm:104, rh:'D.T...D.D...T...', rhB:'D.TkD.D.D.TkT.Tk', lead:'brass', lead2:'nay', extra:'boom',
        bass:[[0,0,8],[8,5,8]], pad:[0,2,4],
        A:[[0,0,4],[4,2,2],[6,4,2],[8,5,6],[14,4,2],[16,2,4],[20,1,4],[24,0,8]],
        B:[[0,7,4],[4,8,4],[8,9,4],[12,7,4],[16,5,4],[20,4,4],[24,2,4],[28,1,4]]},
-    5:{name:'الحلم', root:220, scale:'saba', bpm:84, rh:'D.......T.....k.', rhB:'D...T.k.D...T.kk', lead:'bell', lead2:'nay', extra:'swell',
+    5:{name:'لحن ٥', root:220, scale:'saba', bpm:84, rh:'D.......T.....k.', rhB:'D...T.k.D...T.kk', lead:'bell', lead2:'nay', extra:'swell',
        bass:[[0,0,14]], pad:[0,2,4],
        A:[[0,7,6],[6,5,2],[8,9,8],[16,4,6],[22,3,2],[24,8,8]],
        B:[[0,11,4],[4,9,4],[8,7,8],[16,8,4],[20,4,4],[24,7,8]]}
@@ -2049,50 +1547,6 @@ const SP = (function(){
   }
   const HJ = [0,1,4,5,7,8,10,12,13,16,17,19,20];
 
-  /* Every ghoul has its own voice: a giggle, an official cough, a train growl, a roar, a dream echo */
-  /* Creature sounds built from breath (filtered noise) and growl (low tones with a rough tremolo). Quiet, low and eerie. */
-  function breath(t, dur, f0, f1, vol, q, peak){
-    if (!A.ctx) return; const c = A.ctx, n = c.createBufferSource(); n.buffer = A.noise; n.loop = true; voice(n);
-    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q || 1.2;
-    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    const g = c.createGain(), pk = t + dur*(peak == null ? .35 : peak);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, pk); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.gain.setValueAtTime(0, t + dur + .01);
-    n.connect(bp); bp.connect(g); g.connect(A.s); n.start(t, Math.random()*.4); n.stop(t + dur + .05);
-  }
-  function growl(t, dur, f0, f1, vol, am, lp){
-    if (!A.ctx) return; const c = A.ctx;
-    const out = c.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(vol, t + Math.min(.25, dur*.3)); out.gain.setValueAtTime(vol, t + dur*.6); out.gain.exponentialRampToValueAtTime(.0001, t + dur); out.gain.setValueAtTime(0, t + dur + .01);
-    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp || 420; f.Q.value = 1.5;
-    const trem = c.createGain(); trem.gain.value = .55;
-    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = am || 20; lg.gain.value = .45; lfo.connect(lg); lg.connect(trem.gain); voice(lfo);
-    [['sawtooth', 0, .5], ['triangle', -1200, 1], ['sawtooth', 9, .25]].forEach(([ty, det, gv]) => {
-      const o = c.createOscillator(); o.type = ty; o.detune.value = det;
-      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      const og = c.createGain(); og.gain.value = gv; o.connect(og); og.connect(f); voice(o); o.start(t); o.stop(t + dur + .05);
-    });
-    f.connect(trem); trem.connect(out); out.connect(A.s); lfo.start(t); lfo.stop(t + dur + .05);
-  }
-  const GHOUL_OF = {office:'small', meeting:'tie', metro:'metro', roof:'big', dream:'dream'};
-  function ghoulVoice(kind, ev){
-    if (!ac()) return; const t = A.ctx.currentTime + .05, o = A.s;
-    duckMusic(.55); setTimeout(() => duckMusic(st && st.isPaused ? .35 : 1), 1800);
-    if (ev === 'defeat'){
-      if (kind === 'small' || kind === 'stray'){ breath(t, .7, 2200, 900, .09, 2.5, .15); growl(t, .6, 170, 90, .06, 28, 800); }
-      else if (kind === 'tie'){ breath(t, 1.2, 800, 250, .06, 1.2, .15); growl(t, 1, 90, 55, .08, 14, 360); }
-      else if (kind === 'metro'){ growl(t, 1.1, 65, 38, .1, 18, 340); breath(t + .3, .9, 4000, 2500, .02, 6, .2); }
-      else if (kind === 'big'){ growl(t, 2, 55, 30, .13, 11, 300); breath(t + .2, 1.8, 600, 150, .06, 1, .2); }
-      else if (kind === 'dream'){ breath(t, 1.6, 1500, 600, .07, 3, .2); [0,5].forEach((x, i) => iBell(t + .3 + i*.3, 523*Math.pow(2, x/12), 1.4, .025, o)); }
-      return;
-    }
-    switch(kind){
-      case 'small': breath(t, .5, 2600, 1800, .1, 3); breath(t + .35, .45, 2400, 1500, .08, 3); growl(t + .1, .6, 180, 140, .06, 30, 900); break;
-      case 'stray': breath(t, .45, 2800, 2000, .09, 3); growl(t + .05, .4, 200, 170, .055, 32, 900); break;
-      case 'tie': growl(t, 1, 95, 80, .1, 16, 380); breath(t + .6, .9, 700, 350, .05, 1.2, .2); break;
-      case 'metro': growl(t, 1.2, 70, 55, .11, 20, 360); breath(t + .2, 1, 3200, 4200, .02, 6); break;
-      case 'big': growl(t, 1.8, 58, 42, .14, 13, 320); growl(t + .1, 1.6, 87, 63, .05, 17, 500); breath(t, 1.6, 500, 220, .06, 1, .4); break;
-      case 'dream': breath(t, 1.6, 900, 1600, .07, 4, .6); growl(t + .2, 1.4, 130, 110, .06, 6, 700); [0,1].forEach(i => iBell(t + .4 + i*.35, 415*Math.pow(2, i*6/12), 1.6, .022, o)); break;
-    }
-  }
   function sfx(name, x){
     if (!ac()) return; const t = A.ctx.currentTime, o = A.s;
     switch(name){
@@ -2146,7 +1600,7 @@ const SP = (function(){
     show('setScreen');
   }
   function resetProgress(){
-    const keep = ['fawwa2-settings','fawwa2-muted'];
+    const keep = ['fawwa2-settings','fawwa2-muted','fawwa2-fmt'];
     for (const k of store.keys()) if (!keep.includes(k)) store.remove(k);
     store.set('fawwa2-reset', String(Date.now()));
     reloadState(false);
@@ -2154,7 +1608,7 @@ const SP = (function(){
     toast('اتمسح التقدم. يلا نبدأ من الأول');
     cloudDirty(true);
     show('startScreen');
-    setTimeout(prologue, 600);
+    setTimeout(firstVisit, 600);
   }
 
   /* ================= VISUAL FX ================= */
@@ -2221,7 +1675,7 @@ const SP = (function(){
   }
 
   /* ================= LIVING BACKGROUND SCENE ================= */
-  const BG = {cv:$('scene'), name:'office', p:{fog:.2, sleep:1, eyes:0, cup:0}, last:0};
+  const BG = {cv:$('scene'), name:'office', p:{haze:.2, alert:0}, last:0};
   function bgResize(){ const d = Math.min(1.5, window.devicePixelRatio||1); BG.cv.width = Math.round(innerWidth*d); BG.cv.height = Math.round(innerHeight*d); BG.d = d; bgDraw(performance.now(), true); }
   function bgDraw(t, force){
     if (!force && (document.hidden || !$('cine').hidden || t - BG.last < (reduce ? 1000 : (st && st.running ? 160 : 90)))) return;
@@ -2235,7 +1689,7 @@ const SP = (function(){
   /* Notes appear at the top. Rewards earned during a round wait and show on the results screen instead. */
   const toastQ = []; let toastBusy = false, toastTimer = 0;
   const GAINS = {on:false, list:[]};
-  const GAIN_LBL = {ach:'إنجاز جديد', mission:'مهمة خلصت', level:'مستوى جديد', skin:'ألوان جديدة', nb:'الدفتر القديم'};
+  const GAIN_LBL = {ach:'إنجاز جديد', mission:'مهمة خلصت', level:'مستوى جديد', skin:'ألوان جديدة', nb:'الدفتر'};
   function toast(msg, kind){ toastQ.push({msg, kind}); if (!toastBusy) runToast(); }
   function runToast(){
     const m = toastQ.shift(), t = $('toast');
@@ -2257,15 +1711,15 @@ const SP = (function(){
   }
 
   /* ================= SKINS / LEVELS / MISSIONS ================= */
-  function applySkin(id){ skin = id; store.set('fawwa2-skin', id); if (id === 'espresso') document.documentElement.removeAttribute('data-skin'); else document.documentElement.setAttribute('data-skin', id); }
+  function applySkin(id){ skin = id; store.set('fawwa2-skin', id); if (id === 'base') document.documentElement.removeAttribute('data-skin'); else document.documentElement.setAttribute('data-skin', id); }
   function setChTheme(id){ if (id) document.documentElement.setAttribute('data-ch', id); else document.documentElement.removeAttribute('data-ch'); }
   const lvlAt = i => 250*i*(i+1);
   const levelOf = b => { let i = 0; while (i < TITLES.length-1 && b >= lvlAt(i+1)) i++; return i; };
   function renderLevel(){
-    const i = levelOf(prof.beans), maxed = i === TITLES.length-1;
+    const i = levelOf(prof.bytes), maxed = i === TITLES.length-1;
     $('lvlName').textContent = `مستوى ${ar(i+1)}: ${TITLES[i]}`;
-    $('lvlNext').textContent = maxed ? `كسبت ${ar(prof.beans)} حبّة · وصلت للقمة` : `كسبت ${ar(prof.beans)} حبّة · ${ar(lvlAt(i+1) - prof.beans)} للمستوى الجاي`;
-    $('lvlBar').style.width = (maxed ? 100 : (prof.beans - lvlAt(i)) / (lvlAt(i+1) - lvlAt(i)) * 100) + '%';
+    $('lvlNext').textContent = maxed ? `كسبت ${ar(prof.bytes)} بايت · وصلت للقمة` : `كسبت ${ar(prof.bytes)} بايت · ${ar(lvlAt(i+1) - prof.bytes)} للمستوى الجاي`;
+    $('lvlBar').style.width = (maxed ? 100 : (prof.bytes - lvlAt(i)) / (lvlAt(i+1) - lvlAt(i)) * 100) + '%';
   }
   function missionsToday(){
     let m = store.json('fawwa2-missions', null); const d = dayKey();
@@ -2283,7 +1737,7 @@ const SP = (function(){
       if (it.done) return;
       const def = MISSIONS.find(x => x.id === it.id), v = def.f(snap);
       it.p = def.k === 'max' ? Math.max(it.p, v) : it.p + v;
-      if (it.p >= def.g){ it.p = def.g; it.done = true; reward += def.r; gain('mission', `${def.t} (+${ar(def.r)} حبّة)`); }
+      if (it.p >= def.g){ it.p = def.g; it.done = true; reward += def.r; gain('mission', `${def.t} (+${ar(def.r)} بايت)`); }
     });
     store.put('fawwa2-missions', m);
     if (m.list.length && m.list.every(x => x.done)) unlock('missions');
@@ -2542,31 +1996,25 @@ const SP = (function(){
     $('best').parentElement.hidden = id === 'gameScreen' && (mode === 'duel' || mode === 'tut');
     $('pauseBtn').hidden = id !== 'gameScreen';
   }
-  /* The two boxes at the top always describe the screen you're on: score and the matching best in a run, beans and the right record elsewhere */
+  /* The two boxes at the top always describe the screen you're on: score and the matching best in a run, bytes and the right record elsewhere */
   function syncHeader(id){
     if (id === 'gameScreen') return;
     if (id === 'endScreen'){
       if (mode === 'story' && chapter){ $('best').textContent = ar(+store.get('fawwa2-best-ch' + chapter.id) || 0); $('bestLabel').textContent = 'أحسن رقم'; }
       return;
     }
-    $('score').textContent = ar(balance()); $('scoreLabel').textContent = 'حبّة بُن';
-    $('best').textContent = ar(totalStars()); $('bestLabel').textContent = 'نجوم القصة';
+    $('score').textContent = ar(balance()); $('scoreLabel').textContent = 'بايت';
+    if (STORY_ON){ $('best').textContent = ar(totalStars()); $('bestLabel').textContent = 'نجوم القصة'; }
+    else { const m = ['daily','classic','quick','surv'].includes(mode) ? mode : 'classic'; $('best').textContent = ar(getBest(m)); $('bestLabel').textContent = 'أحسن رقم'; }
   }
-  /* The office on the home screen changes with the story: asleep, awake, fog gone, and finally a friendly visitor */
-  const WORLD = {scene:'office', p:{fog:.4, sleep:1, eyes:0, cup:0}};
+  /* The office behind the home screen (story v4 may change it per chapter in FW-C08b) */
+  const WORLD = {scene:'office', p:{haze:.15, alert:0}};
   function renderWorld(){
-    let sc = 'office', p, line;
-    if (story.stars[5]){ p = {fog:0, sleep:0, eyes:0, cup:1}; line = 'الشركة صاحية، وسُبات مشي. بس عم سيد مش مرتاح.'; }
-    else if (story.stars[4]){ sc = 'roof'; p = {fog:0, sleep:0, eyes:0, cup:0}; line = 'السطح هادي، والضباب وقف. بس سُبات لسه نايم.'; }
-    else if (story.stars[3]){ sc = 'metro'; p = {fog:.05, sleep:0, eyes:0, cup:0}; line = 'رُقاد قال إن سُبات صحي، وعم صابر مش في بيته.'; }
-    else if (story.stars[2]){ sc = 'meeting'; p = {fog:.05, sleep:0, eyes:0, cup:0}; line = 'المبنى اتقفل، والضباب طلع لفوق.'; }
-    else if (story.stars[1]){ p = {fog:.05, sleep:0, eyes:0, cup:0}; line = 'الدور صحي، والناس رجعت لشغلها. بس أوضة الاجتماعات لسه قافلة.'; }
-    else { p = {fog:.45, sleep:1, eyes:0, cup:0}; line = 'المكتب كله نايم، والضباب مغطي الدور.'; }
-    WORLD.scene = sc; WORLD.p = p;
-    BG.name = sc; BG.p = Object.assign({}, p, {cup:0}); bgDraw(performance.now(), true);
+    WORLD.scene = 'office'; WORLD.p = {haze:.15, alert:0};
+    BG.name = 'office'; BG.p = Object.assign({}, WORLD.p); bgDraw(performance.now(), true);
   }
-  const BONUS_MODES = ['daily','classic','esp','story'], BONUS_TYPES = ['color','math','num','arrow','odd','major','clock','seq','stations'];
-  const bonusWin = () => mode === 'esp' ? 2.6 : 3.4, bonusSec = () => mode === 'esp' ? 3 : 5;
+  const BONUS_MODES = ['daily','classic','quick','story'], BONUS_TYPES = ['color','math','num','arrow','odd','major','clock','seq','stations'];
+  const bonusWin = () => mode === 'quick' ? 2.6 : 3.4, bonusSec = () => mode === 'quick' ? 3 : 5;
   const timeMax = () => mode === 'story' && st.phase === 'boss' ? st.fightMax : MODES[mode].time;
 
   function next(){
@@ -2575,9 +2023,6 @@ const SP = (function(){
     if (mode === 'tut') return tutNext();
     if (!st.fight){
       if (mode === 'story' && st.phase === 'wake' && st.score >= chapter.target) return startFight('story');
-      if (mode === 'surv' && st.right > 0 && st.right % 15 === 0 && st.lastMini !== st.right){ st.lastMini = st.right; return startFight('mini'); }
-      const miniAt = MODES[mode].miniAt;
-      if (miniAt && !st.miniDone && st.time <= miniAt && st.score > 0){ st.miniDone = true; return startFight('mini'); }
     }
     const pool = st.fight && st.fight.fav ? st.fight.fav : (mode === 'story' ? chapter.pool : ALL_TYPES);
     let ty; do { ty = pick(pool); } while (ty === st.lastType && new Set(pool).size > 1 && R() < .7);
@@ -2648,11 +2093,9 @@ const SP = (function(){
     hud(); renderPowers();
   }
 
-  /* ================= GHOUL FIGHTS ================= */
-  const EYES = {office:'#ffb43d', meeting:'#ff4a3d', metro:'#fff1b0', roof:'#ff4a3d', dream:'#ff5ad2'};
+  /* ================= LOCK FIGHTS (story chapters and the tutorial) ================= */
   function showBanner(title, sub){
     $('bossTitle').textContent = title; $('bossSub').textContent = sub;
-    $('bossBanner').style.setProperty('--eye', EYES[BG.name] || '#ff3b3b');
     $('bossBanner').hidden = false; sfx('boom'); vib([80,60,120]);
   }
   function hideBanner(){ $('bossBanner').hidden = true; }
@@ -2660,20 +2103,17 @@ const SP = (function(){
   function cpOf(){ return {score:st.score, right:st.right, wrong:st.wrong, rts:st.rts.slice(), by:JSON.parse(JSON.stringify(st.by)), maxCombo:st.maxCombo, goldRight:st.goldRight, powerUsed:st.powerUsed, powers:st.powers.slice()}; }
   function startFight(kind){
     const isS = kind === 'story', tut = kind === 'tut';
-    const b = isS ? chapter.boss : tut ? {name:'غول التدريب', hp:3, fav:['color','num','arrow']} : {name:STRAYS[Math.floor(Math.random()*STRAYS.length)], sub:'غول شارد', hp:3, fav:null};
+    const b = isS ? chapter.boss : {name:'قفل التدريب', hp:3, fav:['color','num','arrow']};
     st.fight = {hp:b.hp, max:b.hp, name:b.name, shown: isS ? bossShow(chapter) : b.name, sub: b.sub || '', fav:b.fav, kind, won:false};
     if (isS){ st.phase = 'boss'; st.cp = st.cp || cpOf(); st.time = b.time; st.fightMax = b.time; if (!story.met[chapter.id]){ story.met[chapter.id] = 1; store.put('fawwa2-story', story); } }
     st.paused = true; st.intro = true; st.golden = false;
     $('answers').innerHTML = ''; $('prompt').innerHTML = ''; $('stage').innerHTML = '';
     $('hpWrap').hidden = false; renderHp();
     $('card').classList.add('bossmode'); $('cup').classList.add('boss');
-    BG.p.eyes = 1;
     musicScene('boss');
     const sub = isS ? `صحته ${hits(b.hp)}، ووقته ${ar(b.time)} ثانية.${b.heal ? ' وكل غلطة بترجّعله ضربة.' : ''} ${b.hint}`
-      : tut ? 'كل إجابة صح بتضربه ضربة.'
-      : `غول شارد، اختياري: ٣ ضربات = ١٥٠ نقطة و${mode === 'surv' ? 'روح زيادة' : '٥ ثواني'}.`;
+      : 'كل إجابة صح بتكسر جزء منه.';
     showBanner(isS ? st.fight.shown + ' طلعلك!' : b.name + ' ظهر!', sub);
-    const vk = isS ? GHOUL_OF[chapter.scene] : 'stray'; setTimeout(() => ghoulVoice(vk, 'appear'), 350);
     hud();
     const go = st.bannerGo = () => {
       if (!st || st.bannerGo !== go) return;
@@ -2687,13 +2127,13 @@ const SP = (function(){
   function renderHp(){
     const f = st && st.fight; if (!f) return;
     $('hpFill').style.width = Math.max(0, f.hp/f.max*100) + '%';
-    $('hpTxt').textContent = f.won ? `${f.name} اتطرد!` : `${f.shown}: فاضل ${ar(f.hp)} من ${ar(f.max)}`;
+    $('hpTxt').textContent = f.won ? `${f.name} اتفتح!` : `${f.shown}: فاضل ${ar(f.hp)} من ${ar(f.max)}`;
   }
   function hitBoss(dmg){
     const f = st.fight; if (!f || f.won) return;
     f.hp = Math.max(0, f.hp - dmg); renderHp();
     const [x, y] = mid($('hpWrap'));
-    burst(x, y, {n:14, color:[EYES[BG.name] || '#ff4a3d', '#ffffff'], speed:5, g:.15, life:30, size:4});
+    burst(x, y, {n:14, color:[tok('--boss'), '#ffffff'], speed:5, g:.15, life:30, size:4});
     $('hpWrap').classList.remove('hit'); void $('hpWrap').offsetWidth; $('hpWrap').classList.add('hit');
     sfx('hit'); vib(25);
     if (dmg > 1) floatText('ضربة مضاعفة!', 'var(--gold)');
@@ -2702,14 +2142,13 @@ const SP = (function(){
   function winFight(){
     const f = st.fight; f.won = true; renderHp();
     st.bossWins++;
-    ghoulVoice(f.kind === 'story' ? GHOUL_OF[chapter.scene] : 'stray', 'defeat');
-    if (f.kind !== 'tut'){ prof.bosses++; unlock('boss'); if (prof.bosses >= 10) unlock('boss10'); }
-    BG.p.eyes = 0; $('card').classList.remove('bossmode'); $('cup').classList.remove('boss');
+    if (f.kind !== 'tut') prof.bosses++;
+    $('card').classList.remove('bossmode'); $('cup').classList.remove('boss');
     const run = st;
     if (f.kind === 'story'){
       const left = Math.max(0, Math.ceil(st.time)), bonus = 200 + left*10;
       st.score += bonus; st.bossLeft = left; st.won = true; st.ending = true; st.paused = true;
-      floatText(`+${ar(bonus)} طردت ${f.name}!`, 'var(--gold)');
+      floatText(`+${ar(bonus)} فتحت ${f.name}!`, 'var(--gold)');
       slowMo(true);
       setTimeout(() => { if (st === run && st.running) end(); }, 1800);
       return 'stop';
@@ -2719,13 +2158,6 @@ const SP = (function(){
       setTimeout(() => { if (st === run && st.running){ st.ending = false; st.fight = null; $('hpWrap').hidden = true; next(); } }, 1500);
       return 'stop';
     }
-    nbStrayWin(f.name);
-    st.score += 150;
-    if (mode === 'surv') st.lives = Math.min(3, st.lives + 1); else st.time = Math.min(MODES[mode].time, st.time + 5);
-    floatText(mode === 'surv' ? '+١٥٠ وروح زيادة' : '+١٥٠ و٥ ثواني', 'var(--gold)');
-    slowMo(false);
-    st.fight = null; $('hpWrap').hidden = true;
-    setTimeout(() => { if (st === run && st.running) musicScene('game'); }, 900);
   }
   /* A short slow-motion beat: the clock stops, the screen breathes, the music ducks */
   function slowMo(big){
@@ -2818,7 +2250,7 @@ const SP = (function(){
         if (rt <= bonusWin()*1000){ const sec = bonusSec(); st.time = Math.min(timeMax(), st.time + sec); prof.bonus = (prof.bonus || 0) + 1; if (prof.bonus >= 5) unlock('bonus5'); setTimeout(() => floatText('+' + ar(sec) + ' ثواني', 'var(--blue)'), 260); sfx('bonus'); $('cup').classList.remove('plus'); void $('cup').offsetWidth; $('cup').classList.add('plus'); }
         else setTimeout(() => floatText('الشريط خلص، مفيش ثواني', 'var(--muted)'), 260);
       }
-      st.fogPush = Math.min(.35, st.fogPush + .12);
+      st.hazePush = Math.min(.35, st.hazePush + .12);
       card.classList.add('flash-good'); glowAt(gEl);
       floatText('+' + ar(pts), st.golden ? 'var(--gold)' : 'var(--good)');
       burst(bx, by, {n: st.golden ? 34 : 16, color: st.golden ? [tok('--gold'),'#fff6c8'] : [tok('--good'), tok('--accent')], speed: st.golden ? 7 : 5, g:.18, life:34, size:4});
@@ -2839,7 +2271,7 @@ const SP = (function(){
         st.recordShown = true; st.splitUntil = now + 2600; setTimeout(() => floatText('رقم قياسي جديد!', 'var(--gold)'), 300); sfx('gold');
       }
       if (mode === 'story' && st.phase === 'wake' && before < chapter.target && st.score >= chapter.target){
-        floatText('المكان صحي!', 'var(--good)'); st.fogPush = .5; vib([15,30,15]);
+        floatText('وصلت للهدف!', 'var(--good)'); st.hazePush = .5; vib([15,30,15]);
       }
       if (st.fight && !st.fight.won){
         if (hitBoss(st.golden || fire ? 2 : 1) === 'stop'){ hud(); renderPowers(); return; }
@@ -2847,9 +2279,9 @@ const SP = (function(){
     } else {
       st.wrong++; st.combo = 0; st.wrongStreak = (st.wrongStreak || 0) + 1;
       if (st.fight && !st.fight.won && st.fight.kind === 'story' && chapter.boss.heal && st.fight.hp < st.fight.max){ st.fight.hp++; renderHp(); setTimeout(() => floatText(st.fight.shown + ' استرجع ضربة', 'var(--boss)'), 420); }
-      st.fogBump = Math.min(.4, st.fogBump + .22);
+      st.hazeBump = Math.min(.4, st.hazeBump + .22);
       card.classList.add('flash-bad'); vib(70); sfx('bad');
-      burst(bx, by, {n:10, color:[`rgba(${tok('--fogc')},.9)`], speed:2.5, g:-.03, grow:.25, size:6, life:40});
+      burst(bx, by, {n:10, color:[`rgba(${tok('--hazec')},.9)`], speed:2.5, g:-.03, grow:.25, size:6, life:40});
       if (mode === 'surv'){
         st.lives--;
         floatText(timeout ? 'الوقت خلص، راحت روح' : 'راحت روح', 'var(--bad)');
@@ -2868,14 +2300,14 @@ const SP = (function(){
     if (!st || !st.running || st.isPaused || st.coachOn) return;
     const dt = Math.min(.1, (t - last)/1000); last = t;
     const now = performance.now(), frozen = now < st.freezeUntil, hold = st.paused || frozen || st.ending;
-    let pct, danger = 0, fog;
+    let pct, danger = 0, haze;
     if (mode === 'tut'){
-      pct = 100; fog = .12;
+      pct = 100; haze = .12;
     } else if (mode === 'surv'){
       if (!hold) st.qLeft -= dt;
       pct = Math.max(0, st.qLeft/st.qMax*100);
       danger = st.lives === 1 ? .8 : (st.qLeft < 1 ? .6 : 0);
-      fog = (3 - st.lives)/3*.7 + (1 - st.qLeft/st.qMax)*.3;
+      haze = (3 - st.lives)/3*.7 + (1 - st.qLeft/st.qMax)*.3;
       $('cup').classList.toggle('low', st.qLeft < 1);
       if (st.qLeft <= 0 && !st.intro){ answer(false, true); if (!st.running) return; }
     } else {
@@ -2883,16 +2315,15 @@ const SP = (function(){
       const max = timeMax();
       pct = Math.max(0, st.time/max*100);
       danger = st.time < 6 ? 1 : st.time < 12 ? .4 : 0;
-      fog = 1 - st.time/max;
+      haze = 1 - st.time/max;
       $('cup').classList.toggle('low', st.time < 6);
       if (st.time <= 0) return end();
     }
-    st.fogBump *= .985; st.fogPush *= .97;
-    let f = clamp(fog + st.fogBump - st.fogPush, 0, 1);
+    st.hazeBump *= .985; st.hazePush *= .97;
+    let f = clamp(haze + st.hazeBump - st.hazePush, 0, 1);
     if (now < st.splitUntil) f = 0;
-    document.documentElement.style.setProperty('--fog', f.toFixed(3));
-    BG.p.fog = f*.8;
-    BG.p.sleep = mode === 'story' ? (st.phase === 'boss' ? 0 : clamp(1 - st.score/chapter.target, 0, 1)) : 1 - clamp(st.right/30, 0, .7);
+    document.documentElement.style.setProperty('--haze', f.toFixed(3));
+    BG.p.haze = f*.8;
     $('cup').classList.toggle('hold', hold && mode !== 'tut');
     $('bar').style.width = pct + '%';
     const fire = now < st.feverUntil;
@@ -2918,11 +2349,11 @@ const SP = (function(){
     const bestBefore = mode === 'story' ? (+store.get('fawwa2-best-ch' + chapter.id) || 0) : (mode === 'duel' || mode === 'tut' ? 0 : getBest(mode));
     st = {score:0, shownScore:0, combo:0, maxCombo:0, right:0, wrong:0, rts:[], by:{}, running:false, starting:true, timers:[], lvlShown:MODES[mode].lvl0,
           time: MODES[mode].time || 0, lives: MODES[mode].lives || 0, feverUntil:0, freezeUntil:0, wasFire:false, splitUntil:0,
-          powers: mode === 'tut' ? [] : [mpick(Object.keys(POW))], powerUsed:0, shield:false, bossWins:0, goldRight:0, lastMini:-1, miniDone:false,
-          fogBump:0, fogPush:0, nextBeat:0, ch:{type:'', answers:[]}, fight:null, phase: mode === 'story' ? 'wake' : null, fightMax:0,
+          powers: mode === 'tut' ? [] : [mpick(Object.keys(POW))], powerUsed:0, shield:false, bossWins:0, goldRight:0,
+          hazeBump:0, hazePush:0, nextBeat:0, ch:{type:'', answers:[]}, fight:null, phase: mode === 'story' ? 'wake' : null, fightMax:0,
           bestBefore, recordShown:false, isPaused:false, coachOn:false, tipQ:[], tutI:0, playT:0, lastBonusAt:-99, bonus:false, cp:null, resumeCp: opt.cp || null, won:false, ending:false};
     BG.name = mode === 'story' ? chapter.scene : 'office';
-    BG.p = {fog:0, sleep:1, eyes:0, cup:0};
+    BG.p = {haze:0, alert:0};
     setChTheme(mode === 'story' ? chapter.id : null);
     $('combo').textContent = ''; $('lives').textContent = ''; $('score').textContent = '٠'; $('scoreLabel').textContent = 'النقط';
     $('prompt').innerHTML = ''; $('stage').innerHTML = ''; $('answers').innerHTML = ''; renderPowers();
@@ -2965,13 +2396,13 @@ const SP = (function(){
     $('bar').style.width = '0%'; $('cup').classList.remove('hold','low','boss'); hideBanner();
     $('hpWrap').hidden = true; $('pauseOv').hidden = true; $('coachOv').hidden = true; $('countdown').hidden = true;
     document.body.classList.remove('slowmo','danger'); M.danger = 0; duckMusic(1);
-    document.documentElement.style.setProperty('--fog', 0);
+    document.documentElement.style.setProperty('--haze', 0);
   }
-  function addBeans(n){
-    const before = prof.beans, lb = levelOf(before);
-    prof.beans += n; saveProf();
-    SKINS.filter(x => x[2] > before && x[2] <= prof.beans).forEach(x => gain('skin', `«${x[1]}». غيّرها من خزنتي`));
-    const la = levelOf(prof.beans);
+  function addBytes(n){
+    const before = prof.bytes, lb = levelOf(before);
+    prof.bytes += n; saveProf();
+    if (SKINS_ON) SKINS.filter(x => x[2] > before && x[2] <= prof.bytes).forEach(x => gain('skin', `«${x[1]}». غيّرها من خزنتي`));
+    const la = levelOf(prof.bytes);
     if (la > lb){ gain('level', `مستوى ${ar(la+1)}: ${TITLES[la]}`); setTimeout(() => confetti(), 900); }
   }
   function recordGame(){
@@ -2991,13 +2422,13 @@ const SP = (function(){
     $('sSpeed').textContent = ar(avg.toFixed(2));
     $('sRight').textContent = ar(st.right);
   }
-  /* Uncle Sayed's advice comes from what actually happened in the round */
-  function sayedLine(){
+  /* The advice line after a round comes from what actually happened in it */
+  function roundTip(){
     const total = st.right + st.wrong, acc = total ? st.right/total : 0;
     let weak = null;
     for (const [t, v] of Object.entries(st.by)){ if (v.n < 2 || !TYPE_TIPS[t]) continue; const a = v.ok/v.n; if (a < 1 && (!weak || a < weak.a)) weak = {t, a}; }
     const avg = st.rts.length ? st.rts.reduce((a,b)=>a+b,0)/st.rts.length/1000 : 0;
-    if (total < 4) return 'الجولة كانت قصيرة جدا. أنا بشرب الفنجان في وقت أطول من كده.';
+    if (total < 4) return 'الجولة كانت قصيرة جدا. العب جولة كاملة وشوف رقمك.';
     if (weak && weak.a < .7) return TYPE_TIPS[weak.t];
     if (acc < .7) return 'كل غلطة بتاكل من وقتك. بالراحة شوية، الصح أهم من السرعة، ومحدش بيسابقك.';
     if (acc >= .95 && st.right >= 10) return avg > 1.2 ? 'ولا غلطة تقريبا. الخطوة الجاية: زوّد سرعتك، الإجابة في أقل من ثانية بتديك ٥ نقط زيادة.' : 'دقيق وسريع. لو كنت كده في الشغل كانوا رقّوك من زمان. حافظ على الكومبو.';
@@ -3014,10 +2445,10 @@ const SP = (function(){
     if (mode === 'tut') return;
     const s = st.score, k = MODES[mode].rankK;
     const ranks = [
-      [0,'لسه نايم على المكتب','الضباب لسه مسيطر.'],
-      [150,'بدأت تفتّح','الضباب بدأ يتراجع.'],
+      [0,'لسه بتسخّن','الجولة الجاية أحسن.'],
+      [150,'بدأت تفتّح','دماغك بدأت تشتغل.'],
       [350,'صاحي وفايق','دماغك شغالة كويس النهارده.'],
-      [600,'قهوة دوبل','تركيزك عالي جدا.'],
+      [600,'شغال على الآخر','تركيزك عالي جدا.'],
       [900,'أسطورة الصحيان','مفيش نوم في الأفق خالص.']
     ];
     const r = ranks.filter(x => s >= x[0]*k).pop();
@@ -3030,9 +2461,9 @@ const SP = (function(){
       note += ` أيام التحدي ورا بعض: ${ar(prof.streak)}.`;
     }
     const bonus = recordGame();
-    addBeans(s + bonus);
-    note += ` كسبت ${ar(s + bonus)} حبّة بُن.`;
-    const line = sayedLine(), gains = takeGains();
+    addBytes(s + bonus);
+    note += ` كسبت ${ar(s + bonus)} بايت.`;
+    const line = roundTip(), gains = takeGains();
     blink(() => {
       showGains($('endGains'), gains);
       $('best').textContent = ar(getBest(mode));
@@ -3040,7 +2471,7 @@ const SP = (function(){
       $('rank').textContent = r[1];
       $('endNote').textContent = note;
       $('againBtn').textContent = 'العب تاني'; $('againAlt').hidden = true; $('menuBtn').textContent = 'الرئيسية'; $('shareBtn').hidden = false;
-      $('quip').textContent = 'عم سيد: ' + line;
+      $('quip').textContent = line;
       fillStats(); show('endScreen'); countUp($('finalScore'), s);
       musicScene('menu', {set:0});
       if (record){ sfx('win'); confetti(); } else sfx(s >= 350*k ? 'win' : 'lose');
@@ -3099,7 +2530,7 @@ const SP = (function(){
     ['color','math','num','arrow','odd','major','memory','reflex','power','fight'].forEach(markTip);
     stopRun();
     musicScene('menu', {set:0});
-    const first = MAIN.find(c => !story.stars[c.id]);
+    const first = STORY_ON && MAIN.find(c => !story.stars[c.id]);
     if (first && first.id === 1) playChapter(first);
     else blink(() => { const t = TUTFROM; TUTFROM = null; setMode(store.get('fawwa2-mode') || 'classic'); show(t || 'startScreen'); });
   }
@@ -3110,11 +2541,11 @@ const SP = (function(){
   const totalStars = () => MAIN.reduce((a, c) => a + (story.stars[c.id] || 0), 0);
   const secretOpen = () => totalStars() >= SECRET_STARS;
   const isOpen = (c, i) => c.secret ? secretOpen() : i < story.open;
-  /* a boss name is shown only after that boss was beaten (stars saved), except Subat who is named from the start */
+  /* a lock name is shown only after it was opened (stars saved), unless the chapter marks it as known */
   const bossKnown = ch => !!story.stars[ch.id] || !!ch.boss.known;
   const bossShow = ch => bossKnown(ch) ? ch.boss.name : '؟؟؟';
   const bossLabel = ch => bossKnown(ch) ? ch.boss.name : 'اللي هيطلعلك';
-  const critText = ch => [`اطرد ${bossLabel(ch)}`, 'دقة ٨٥٪ أو أكتر في الفصل', 'اطرده وفاضل ١٠ ثواني أو أكتر من وقته'];
+  const critText = ch => [`افتح ${bossLabel(ch)}`, 'دقة ٨٥٪ أو أكتر في الفصل', 'افتحه وفاضل ١٠ ثواني أو أكتر من وقته'];
   function storyEnd(){
     const ch = chapter, s = st.score, total = st.right + st.wrong, acc = total ? st.right/total : 0;
     const bonus = recordGame();
@@ -3129,68 +2560,64 @@ const SP = (function(){
       const idx = MAIN.indexOf(ch);
       if (!ch.secret && story.open < idx + 2) story.open = Math.min(MAIN.length, idx + 2);
       store.put('fawwa2-story', story);
-      if (ch.id === 1) unlock('ch1');
-      if (ch.final) unlock('story');
-      if (ch.secret) unlock('dream');
-      if (MAIN.every(c => story.stars[c.id] === 3)) unlock('stars12');
       const secretNow = !secretBefore && secretOpen();
-      if (secretNow) unlock('secret');
-      addBeans(s + bonus + starBonus);
+      addBytes(s + bonus + starBonus);
       const nextCh = ch.secret ? null : ch.final ? (secretOpen() && !story.stars[SECRET.id] ? SECRET : null) : MAIN[idx + 1];
       let extra = '';
-      if (secretNow) extra = ' جمعت ١٠ نجوم، فالفصل السري اتفتح!';
+      if (secretNow) extra = ` جمعت ${ar(SECRET_STARS)} نجمة، فالفصل السري اتفتح!`;
       else if (ch.final && !secretOpen()) extra = ` في فصل سري بيتفتح لما تجمع ${ar(SECRET_STARS)} نجوم، ومعاك ${ar(totalStars())}.`;
       const gains = takeGains();
-      const advice = stars === 3 ? '' : !crit[1] ? sayedLine() : 'عشان النجمة التالتة، اطرده أسرع. «تجميد» بيوقف وقته هو كمان، والقدرات اللي معاك اتعملت للحظة دي.';
+      const advice = stars === 3 ? '' : !crit[1] ? roundTip() : 'عشان النجمة التالتة، افتحه أسرع. «تجميد» بيوقف وقته هو كمان، والقدرات اللي معاك اتعملت للحظة دي.';
       const crits = critText(ch).map((t, i) => ({t: i === 1 ? `${t} (دقتك ${ar(Math.round(acc*100))}٪)` : i === 2 ? `${t} (فاضل ${ar(st.bossLeft || 0)})` : t, ok: crit[i]}));
       blink(() => cine(Object.assign(outroOpt(ch), {
-        title: {h: ch.secret ? 'النهاية الحقيقية!' : ch.final ? 'الشركة صحيت!' : 'الفصل خلص!', stars, crit: crits,
-          p: `جبت ${ar(s)} نقطة، وكسبت ${ar(s + bonus + starBonus)} حبّة بُن.` + extra + (advice ? '\n\nعم سيد: ' + advice : ''), gains,
+        title: {h: ch.secret ? 'النهاية الحقيقية!' : ch.final ? 'خلصت القصة!' : 'الفصل خلص!', stars, crit: crits,
+          p: `جبت ${ar(s)} نقطة، وكسبت ${ar(s + bonus + starBonus)} بايت.` + extra + (advice ? '\n\n' + advice : ''), gains,
           btn: nextCh ? (nextCh.secret ? 'ادخل الفصل السري' : 'الفصل الجاي') : (ch.secret ? 'كمّل' : 'رجوع للخريطة'), alt: nextCh ? 'الخريطة' : null, re: stars < 3 ? 'عيد الفصل' : null},
         onTitle: () => { motif(true); confetti(); [0,1,2].slice(0, stars).forEach(i => setTimeout(() => sfx('star', i*4), 500 + i*260)); },
-        done: () => { if (ch.secret) credits(); else if (nextCh) playChapter(nextCh); else { musicScene('menu', {set:0}); show('mapScreen'); } },
+        done: () => { if (nextCh) playChapter(nextCh); else { musicScene('menu', {set:0}); show('mapScreen'); } },
         altDone: () => { musicScene('menu', {set:0}); show('mapScreen'); },
         reDone: () => { chapter = ch; mode = 'story'; retryCp = null; start(); }
       })));
     } else {
       store.put('fawwa2-story', story);
-      addBeans(s + bonus);
+      addBytes(s + bonus);
       const atBoss = st.phase === 'boss';
       retryCp = atBoss ? st.cp : null;
-      const left = st.fight ? st.fight.hp : 0, line = sayedLine(), gains = takeGains();
+      const left = st.fight ? st.fight.hp : 0, line = roundTip(), gains = takeGains();
       blink(() => {
         showGains($('endGains'), gains);
         $('endTitle').textContent = ch.label + ': ' + ch.name;
-        $('rank').textContent = atBoss ? `${bossShow(ch)} لسه صامد` : 'الضباب كسب المرة دي';
+        $('rank').textContent = atBoss ? `${bossShow(ch)} لسه صامد` : 'المرة دي ماكملتش';
         $('endNote').textContent = atBoss
-          ? `صحّيت ${ch.place}، والغول فاضله ${hits(left)}. ترجعله على طول من غير ما تعيد.`
-          : `محتاج ${ar(ch.target)} نقطة عشان تصحّي ${ch.place}، وجبت ${ar(s)}. الغلطة بتاكل ٣ ثواني، فالدقة أهم.`;
-        $('againBtn').textContent = atBoss ? 'ارجع للغول على طول' : 'جرّب الفصل تاني';
+          ? `وصلت للهدف، والقفل فاضله ${hits(left)}. ترجعله على طول من غير ما تعيد.`
+          : `محتاج ${ar(ch.target)} نقطة عشان توصل للقفل، وجبت ${ar(s)}. الغلطة بتاكل ٣ ثواني، فالدقة أهم.`;
+        $('againBtn').textContent = atBoss ? 'ارجع للقفل على طول' : 'جرّب الفصل تاني';
         $('againAlt').hidden = !atBoss; $('againAlt').textContent = 'من أول الفصل';
         $('menuBtn').textContent = 'الخريطة'; $('shareBtn').hidden = true;
-        $('quip').textContent = 'عم سيد: ' + (atBoss ? ch.boss.hint : line);
+        $('quip').textContent = atBoss ? ch.boss.hint : line;
         fillStats(); show('endScreen'); countUp($('finalScore'), s); sfx('lose');
         musicScene('menu', {set:ch.music});
       });
     }
   }
   function introOpt(ch, withChoice){
-    const pre = ch.sayedPre, eyes = ch.intro.length > 1 ? 1 : 0;
-    const lines = (ch.recap ? [{t: ch.recap, p:{fog:.2, sleep:.6, cup:0, eyes:0}}] : [])
-      .concat(ch.intro.map((t, i) => ({t, p:{fog: .35 + i*.2, sleep: 1, cup: 0, eyes: i === 1 ? 1 : 0, ghoul: null}})))
-      .concat(pre.map((t, i) => ({who:'sayed', t, p:{fog:.55, sleep:1, cup:0, eyes}, choice: withChoice && ch.choice && i === pre.length - 1 ? ch.choice : null})));
-    return {scene: ch.scene, label: ch.label, music: ch.music, slate: {k: ch.label, t: ch.name, c: ch.clock}, from: {fog:.05, sleep:.2, cup:0, eyes:0}, lines};
+    const pre = ch.pre || [], alert = ch.intro.length > 1 ? 1 : 0;
+    const lines = (ch.recap ? [{t: ch.recap, p:{haze:.2, alert:0}}] : [])
+      .concat(ch.intro.map((t, i) => ({t, p:{haze: .35 + i*.2, alert: i === 1 ? 1 : 0}})))
+      .concat(pre.map((L, i) => Object.assign({}, typeof L === 'string' ? {t: L} : L, {p:{haze:.55, alert}, choice: withChoice && ch.choice && i === pre.length - 1 ? ch.choice : null})));
+    return {scene: ch.scene, label: ch.label, music: ch.music, slate: {k: ch.label, t: ch.name, c: ch.clock}, from: {haze:.05, alert:0}, lines};
   }
   function outroOpt(ch){
-    return {scene: ch.scene, label: ch.label, music: ch.music, from: {fog:.7, sleep:1, cup:0, eyes:1}, noRumble: true,
-      lines: ch.outro.map(o => Object.assign({}, o, {p:{fog:0, sleep:0, cup:0, eyes:0}}))};
+    return {scene: ch.scene, label: ch.label, music: ch.music, from: {haze:.7, alert:1}, noRumble: true,
+      lines: ch.outro.map(o => Object.assign({}, o, {p:{haze:0, alert:0}}))};
   }
   function playChapter(ch){
+    if (!STORY_ON || !ch) return toast('القصة الجديدة جاية قريب');
     chapter = ch; mode = 'story'; retryCp = null;
     if (!story.seen['i' + ch.id]){ story.seen['i' + ch.id] = 1; store.put('fawwa2-story', story); }
     blink(() => cine(Object.assign(introOpt(ch, !story.stars[ch.id]), {
       title: {h: ch.name, crit: critText(ch).map(t => ({t, ok: null})),
-        p: `١. اجمع ${ar(ch.target)} نقطة في ${ar(ch.time)} ثانية.\n٢. ` + (bossKnown(ch) ? `اطرد ${ch.boss.name}: ${hits(ch.boss.hp)} في ${ar(ch.boss.time)} ثانية.` : 'حد هيطلعلك من الضباب، اطرده.') + (ch.newType ? `\nتحدي جديد: «${TIPS[ch.newType][0]}».` : '') + (ch.speed ? '\nالوقت هنا بيجري أسرع من العادي.' : ''),
+        p: `١. اجمع ${ar(ch.target)} نقطة في ${ar(ch.time)} ثانية.\n٢. ` + (bossKnown(ch) ? `افتح ${ch.boss.name}: ${hits(ch.boss.hp)} في ${ar(ch.boss.time)} ثانية.` : 'هيطلعلك قفل، افتحه.') + (ch.newType ? `\nتحدي جديد: «${TIPS[ch.newType][0]}».` : '') + (ch.speed ? '\nالوقت هنا بيجري أسرع من العادي.' : ''),
         btn: 'ابدأ الفصل', alt: 'رجوع'},
       onTitle: () => { sfx('rumble'); setTimeout(() => motif(true), 300); },
       done: () => start(),
@@ -3200,13 +2627,11 @@ const SP = (function(){
 
   /* ================= SCENE GALLERY ================= */
   function sceneList(){
-    const L = [{t:'المقدمة', d:'الضباب بيطلع من التكييف', ok: !!store.get('fawwa2-intro'), play: () => prologue(true)}];
+    const L = [];
     CHAPTERS.forEach(ch => {
       L.push({t:`${ch.label}: البداية`, d: ch.name, ok: !!story.seen['i' + ch.id] || !!story.stars[ch.id], play: () => replay(Object.assign(introOpt(ch, false), {title:{h: ch.name, p: ch.clock, btn:'رجوع للمشاهد'}}))});
-      L.push({t:`${ch.label}: النهاية`, d: `طرد ${ch.boss.name}`, ok: !!story.stars[ch.id], play: () => replay(Object.assign(outroOpt(ch), {title:{h: ch.secret ? 'النهاية الحقيقية!' : ch.final ? 'الشركة صحيت!' : 'الفصل خلص!', btn:'رجوع للمشاهد'}}))});
+      L.push({t:`${ch.label}: النهاية`, d: `فتح ${ch.boss.name}`, ok: !!story.stars[ch.id], play: () => replay(Object.assign(outroOpt(ch), {title:{h: ch.secret ? 'النهاية الحقيقية!' : ch.final ? 'خلصت القصة!' : 'الفصل خلص!', btn:'رجوع للمشاهد'}}))});
     });
-    L.push({t:'التترات', d:'آخر الليل على السطح', ok: !!story.stars[5], play: () => credits(true)});
-    L.push({t:'بعد التترات', d:'تليفون الساعة ٢', ok: !!story.stars[5], play: () => postCredits(true)});
     return L;
   }
   function openScenes(){
@@ -3232,7 +2657,7 @@ const SP = (function(){
       const cr = story.crit[c.id] || [s > 0, false, false];
       const crList = open && s ? `<span class="mini-crit">${critText(c).map((t,k) => `<i class="${cr[k] ? 'on' : ''}" title="${t}">★</i>`).join('')}</span>` : '';
       return `<button class="chap${open ? '' : ' locked'}${isNext ? ' next' : ''}${c.secret ? ' secret' : ''}" data-ch="${i}" ${open ? '' : 'aria-disabled="true"'}>
-        <canvas data-scene="${c.scene}" data-eyes="${c.final || c.secret ? 1 : 0}" ${!open && c.secret ? 'data-hide="1"' : ''}></canvas>
+        <canvas data-scene="${c.scene}" data-alert="${c.final || c.secret ? 1 : 0}" ${!open && c.secret ? 'data-hide="1"' : ''}></canvas>
         <span class="info"><span><b>${open || !c.secret ? c.label + ': ' + c.name : 'فصل سري: ؟؟؟'}</b><small>${open ? `الهدف ${ar(c.target)} نقطة، وبعدها ${bossKnown(c) ? c.boss.name : 'مفاجأة'}` : lockTxt}</small></span>
         <span class="stars">${open ? starStr(s) : ''}</span></span>${isNext ? '<span class="next-tag">العب ده</span>' : ''}</button>`;
     }).join('');
@@ -3241,7 +2666,7 @@ const SP = (function(){
       if (!isOpen(c, i)){ toast(c.secret ? `اجمع ${ar(SECRET_STARS)} نجوم الأول` : 'خلّص الفصل اللي قبله الأول'); return; }
       playChapter(c);
     }));
-    requestAnimationFrame(() => document.querySelectorAll('.chap canvas').forEach(cv => thumb(cv, cv.dataset.scene, cv.dataset.hide ? {fog:1, sleep:1, eyes:1, cup:0} : {fog:.3, sleep:1, eyes:+cv.dataset.eyes, cup:0})));
+    requestAnimationFrame(() => document.querySelectorAll('.chap canvas').forEach(cv => thumb(cv, cv.dataset.scene, cv.dataset.hide ? {haze:1, alert:1} : {haze:.3, alert:+cv.dataset.alert})));
   }
   function thumb(cv, scene, p, t){
     if (!cv) return;
@@ -3264,6 +2689,8 @@ const SP = (function(){
     return MAIN[Math.min(story.open, MAIN.length) - 1];
   }
   function renderHero(){
+    if (!STORY_ON){ $('heroSub').textContent = 'القصة الجديدة جاية قريب'; $('heroPlay').hidden = true; requestAnimationFrame(() => thumb($('heroCv'), WORLD.scene, WORLD.p)); return; }
+    $('heroPlay').hidden = false;
     const ts = totalStars(), ch = currentChapter() || MAIN[MAIN.length - 1];
     const done = !currentChapter();
     $('heroSub').textContent = done ? `خلصت القصة · ${ar(ts)} نجمة من ${ar(MAIN.length*3)}` : `${ch.label}: ${ch.name}`;
@@ -3277,19 +2704,18 @@ const SP = (function(){
     const ch = currentChapter();
     $('nextSkip').hidden = true;
     if (!tutDone()){ t = 'ابدأ من هنا'; d = 'دقيقتين بتجرّب فيهم كل نوع سؤال، من غير وقت.'; b = 'ابدأ التدريب'; nextGo = startTut; $('nextSkip').hidden = false; }
-    else if (ch){ t = 'الخطوة الجاية'; d = `${ch.label}: ${ch.name}، الهدف ${ar(ch.target)} نقطة.`; b = story.stars[ch.id] || ch.id > 1 ? 'كمّل القصة' : 'ابدأ القصة'; nextGo = () => playChapter(ch); }
-    else if (!getBest('daily')){ t = 'الخطوة الجاية'; d = 'خلصت القصة! جرّب تحدي النهارده.'; b = 'العب تحدي النهارده'; nextGo = () => { setMode('daily'); start(); }; }
-    else if (totalStars() < MAIN.length*3){ t = 'الخطوة الجاية'; d = `خلصت القصة ومعاك ${ar(totalStars())} نجمة من ${ar(MAIN.length*3)}. كمّل النجوم.`; b = 'افتح الخريطة'; nextGo = () => blink(() => show('mapScreen')); }
-    else { t = 'انت بطل الصحيان'; d = 'خلصت كل حاجة. جرّب تكسر أرقامك في الأوضاع السريعة.'; b = 'العب فنجان'; nextGo = () => { setMode('classic'); start(); }; }
+    else if (STORY_ON && ch){ t = 'الخطوة الجاية'; d = `${ch.label}: ${ch.name}، الهدف ${ar(ch.target)} نقطة.`; b = story.stars[ch.id] || ch.id > 1 ? 'كمّل القصة' : 'ابدأ القصة'; nextGo = () => playChapter(ch); }
+    else if (!getBest('daily')){ t = 'الخطوة الجاية'; d = 'جرّب تحدي النهارده: نفس الأسئلة للكل.'; b = 'العب تحدي النهارده'; nextGo = () => { setMode('daily'); start(); }; }
+    else { t = 'الخطوة الجاية'; d = 'جرّب تكسر أرقامك في الأوضاع السريعة.'; b = 'العب ' + MODES.classic.name; nextGo = () => { setMode('classic'); start(); }; }
     $('nextT').textContent = t; $('nextD').textContent = d; $('nextGo').textContent = b;
   }
 
   /* ================= CINEMATICS ================= */
-  const CI = {on:false, idx:-1, opt:null, typing:null, p:{fog:0, sleep:0, cup:0, eyes:0}};
+  const CI = {on:false, idx:-1, opt:null, typing:null, p:{haze:0, alert:0}};
   function cine(opt){
     opt.lines = opt.lines.map(l => Object.assign({}, l));
     CI.opt = opt; CI.idx = -1; CI.on = true;
-    $('cineChoice').hidden = true; $('credits').hidden = true; $('cine').classList.remove('credits-on');
+    $('cineChoice').hidden = true;
     CI.p = Object.assign({}, opt.from || opt.lines[0].p);
     $('cine').hidden = false; $('cineLabel').textContent = opt.label || ''; $('cineLabel').style.visibility = '';
     $('cineText').hidden = true; $('cineTitle').hidden = true; $('cineSlate').hidden = true;
@@ -3312,11 +2738,11 @@ const SP = (function(){
     CI.idx = i;
     const L = CI.opt.lines[i];
     if (!L){ return cineTitle(); }
-    if (L.p.eyes && !(CI.opt.lines[i-1] && CI.opt.lines[i-1].p.eyes) && !CI.opt.noRumble){ sfx('rumble'); vib([60,40,90]); shakeCine(); setTimeout(() => ghoulVoice(L.p.ghoul || GHOUL_OF[CI.opt.scene], 'appear'), 500); }
+    if (L.p.alert && !(CI.opt.lines[i-1] && CI.opt.lines[i-1].p.alert) && !CI.opt.noRumble){ sfx('rumble'); vib([60,40,90]); shakeCine(); }
     $('cineText').hidden = false; $('cineTitle').hidden = true;
-    const SPK = {sayed:'عم سيد', manager:'المدير', sabat:'سُبات'};
-    $('cineWho').hidden = !SPK[L.who]; $('cinePor').hidden = L.who !== 'sayed'; $('cineWhoName').textContent = SPK[L.who] || '';
-    $('cineText').classList.toggle('talk', L.who === 'sayed'); $('cineText').classList.toggle('other', L.who === 'manager'); $('cineText').classList.toggle('ghoul', !!L.g); $('cineText').classList.toggle('me', L.who === 'me');
+    const sp = SPEAKERS[L.who];
+    $('cineWho').hidden = !sp; $('cinePor').hidden = true; $('cineWhoName').textContent = sp ? sp[0] : '';
+    $('cineText').classList.toggle('talk', !!sp && sp[1] === 'talk'); $('cineText').classList.toggle('other', !!sp && sp[1] === 'other'); $('cineText').classList.toggle('me', L.who === 'me');
     $('cineChoice').hidden = true;
     const line = $('cineLine'); line.textContent = ''; let k = 0;
     clearInterval(CI.typing);
@@ -3354,7 +2780,7 @@ const SP = (function(){
       const b = document.createElement('button'); b.className = 'choice'; b.id = 'choice' + i; b.textContent = mine;
       b.addEventListener('click', e => {
         e.stopPropagation(); box.hidden = true; sfx('tick');
-        CI.opt.lines.splice(CI.idx + 1, 0, {who:'me', t: mine, p: L.p}, {who:'sayed', t: reply, p: L.p});
+        CI.opt.lines.splice(CI.idx + 1, 0, {who:'me', t: mine, p: L.p}, {who: L.who, t: reply, p: L.p});
         cineLine(CI.idx + 1);
       });
       box.appendChild(b);
@@ -3378,51 +2804,17 @@ const SP = (function(){
     if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)){ cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
     const c = cv.getContext('2d'); c.setTransform(d,0,0,d,0,0);
     const L = CI.opt.lines[Math.max(0, Math.min(CI.idx, CI.opt.lines.length - 1))];
-    for (const k of ['fog','sleep','cup','eyes']) CI.p[k] += ((L.p[k] || 0) - CI.p[k])*.035;
-    CI.p.ghoul = L.p.ghoul;
+    for (const k of ['haze','alert']) CI.p[k] += ((L.p[k] || 0) - CI.p[k])*.035;
     const t = ts/1000, z = 1.04 + Math.sin(t*.12)*.02;
     c.save(); c.translate(w/2, h/2); c.scale(z, z); c.translate(-w/2 + Math.sin(t*.17)*w*.01, -h/2);
     SP.paint(c, w, h, CI.opt.scene, t, CI.p);
     c.restore();
-    if (L.who === 'sayed' && !$('cineWho').hidden){
-      const pc = $('cinePor'), pw = pc.clientWidth;
-      if (pw){ if (pc.width !== Math.round(pw*d)){ pc.width = pc.height = Math.round(pw*d); } const px = pc.getContext('2d'); px.setTransform(d,0,0,d,0,0); px.clearRect(0,0,pw,pw); SP.portrait(px, pw/2, pw/2, pw/2, t, !!CI.typing); }
-    }
     requestAnimationFrame(drawCine);
   }
-  function credits(fromGallery){
-    cine({scene:'office', label:'النهاية', music:1,
-      lines:[
-        {who:'sayed', t:'مشي. قالك حاجة؟', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {t:'حكيتله كل اللي سُبات قاله، حتى اسم عم صابر.', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {who:'sayed', t:'يعني عم صابر مسابش الشغل عشان كبر. ساب عشان فهم.', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {t:'تاني يوم، الساعة ٢ الضهر. الدور صاحي، والتكييف شغال عادي.', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {who:'sayed', t:'الضباب مشي. بس التعب اللي جابه لسه هنا.', p:{fog:0, sleep:0, cup:1, eyes:0}}
-      ],
-      title:{h:'شكرا إنك صحيت', p:'الضباب راح… المرة دي.', btn:'كمّل'},
-      onTitle: () => { $('cine').classList.add('credits-on'); const cr = $('credits'); cr.hidden = false; cr.classList.remove('roll'); void cr.offsetWidth; cr.classList.add('roll'); motif(true); },
-      done: () => { $('credits').hidden = true; if (fromGallery){ musicScene('menu', {set:0}); openScenes(); } else postCredits(false); }
-    });
-  }
-  /* After the credits: a phone call in the buffet, and a hook for the next story */
-  function postCredits(fromGallery){
-    cine({scene:'office', label:'بعد التترات', music:5, noRumble:true, from:{fog:0, sleep:0, cup:1, eyes:0},
-      slate:{k:'بعد التترات', t:'نفس اليوم، الساعة ٢ وخمس دقايق', c:''},
-      lines:[
-        {t:'موبايل عم سيد رن في البوفيه.', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {who:'sayed', t:'ألو… مين؟ حسن ابن عم صابر؟', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {who:'sayed', t:'أبوك عايز يشوفني؟ … ضباب إيه؟ عندكم فين؟', p:{fog:0, sleep:0, cup:1, eyes:0}},
-        {t:'عم سيد حط الفنجان من إيده، وبص ناحيتك.', p:{fog:0, sleep:0, cup:1, eyes:0}}
-      ],
-      title:{h:'فوّق!', p:'الضباب مشي من الشركة… بس مش من القاهرة.', btn: fromGallery ? 'رجوع للمشاهد' : 'رجوع للخريطة'},
-      onTitle: () => motif(true),
-      done: () => { musicScene('menu', {set:0}); if (fromGallery) openScenes(); else show('mapScreen'); }
-    });
-  }
-  function prologue(fromGallery){
-    cine({scene:'office', label:'المقدمة', music:0, lines: PROLOGUE, slate:{k:'فوّق!', t:'يوم عادي في الشركة', c:'الساعة ٢ الضهر'},
-      title:{h:'فوّق!', p:'صحّي الشركة، واعرف الضباب ده جاي منين.', btn:'يلا نبدأ'},
-      done: () => { store.set('fawwa2-intro','1'); musicScene('menu', {set:0}); if (fromGallery === true) openScenes(); else if (fromGallery === 'vault') openVault(); else show(tutDone() ? 'startScreen' : 'welcomeScreen'); }});
+  /* First visit: the welcome card once (tutorial / skip / guide) */
+  function firstVisit(){
+    if (store.get('fawwa2-welcomed') || tutDone() || !$('cine').hidden || (st && (st.running || st.starting))) return;
+    store.set('fawwa2-welcomed', '1'); show('welcomeScreen');
   }
 
   /* ================= DUEL ================= */
@@ -3442,7 +2834,7 @@ const SP = (function(){
   function duelEnd(){
     duel.scores[duel.turn] = st.score;
     duel.stats[duel.turn] = {right: st.right, total: st.right + st.wrong};
-    addBeans(st.score); updateMissions(snapshot());
+    addBytes(st.score); updateMissions(snapshot());
     if (duel.turn === 0){ duel.turn = 1; return blink(handoff); }
     unlock('duel');
     const [a, b] = duel.scores;
@@ -3453,7 +2845,7 @@ const SP = (function(){
         return `<div class="${duel.scores[i] > duel.scores[1-i] ? 'win' : ''}"><small>${esc(n)}</small><b>${ar(duel.scores[i])}</b><small>دقة ${ar(acc)}٪</small></div>`;
       }).join('');
       const diff = Math.abs(a - b);
-      $('duelNote').textContent = a === b ? 'نفس النقط بالظبط، لازم ماتش فاصل.' : diff < Math.max(40, Math.max(a, b)*.12) ? 'الفرق صغير جدا، الماتش الجاي ممكن يتقلب.' : 'فوز واضح. الخسران يعزم على القهوة.';
+      $('duelNote').textContent = a === b ? 'نفس النقط بالظبط، لازم ماتش فاصل.' : diff < Math.max(40, Math.max(a, b)*.12) ? 'الفرق صغير جدا، الماتش الجاي ممكن يتقلب.' : 'فوز واضح. الخسران عليه السندوتشات بكرة.';
       show('duelResult'); musicScene('menu', {set:0}); motif(true); confetti();
     });
   }
@@ -3480,39 +2872,30 @@ const SP = (function(){
   /* ================= OLD NOTEBOOK ================= */
   function nbEnsure(){
     if (nbReady) return; nbReady = true;
-    nbStray = store.json('fawwa2-nb-strays', {});
     const raw = store.json('fawwa2-nb-seen', null);
     if (raw == null){ nbSeen = {}; NB.forEach(p => nbKeys(p).forEach(k => { nbSeen[k] = 1; })); store.put('fawwa2-nb-seen', nbSeen); }
     else nbSeen = raw;
   }
-  /* Tales: chain = chapter reached and the previous tale bought; markers when a tale unlocks and when it becomes affordable */
-  const taleChain = p => p.open() && (p.tale === 0 || !!tales.bought[NB.find(x => x.tale === p.tale - 1).id]);
-  const taleKeys = p => { if (tales.bought[p.id] || !taleChain(p)) return []; return balance() >= p.price ? [p.id + ':open', p.id + ':aff'] : [p.id + ':open']; };
-  const nbKeys = p => !p.open() ? [] : p.tale != null ? taleKeys(p) : p.parts.filter(x => !x.ok || x.ok()).map(x => p.id + ':' + x.k);
+  const nbKeys = p => !p.open() ? [] : p.parts.filter(x => !x.ok || x.ok()).map(x => p.id + ':' + x.k);
   const nbNew = p => { nbEnsure(); return nbKeys(p).some(k => !nbSeen[k]); };
   const nbAnyNew = () => NB.some(nbNew);
-  const nbVisible = () => !!story.stars[1];
+  const nbVisible = () => NB.length > 0; /* hidden until FW-C11 fills NB */
   function renderNbBtn(){
     nbEnsure(); const b = $('nbBtn'); b.hidden = !nbVisible();
     const old = b.querySelector('.reddot'); if (old) old.remove();
     if (nbVisible() && nbAnyNew()) b.insertAdjacentHTML('beforeend', '<i class="reddot"></i>');
   }
-  function nbStrayWin(name){
-    nbEnsure(); if (!STRAYS.includes(name) || nbStray[name]) return;
-    nbStray[name] = 1; store.put('fawwa2-nb-strays', nbStray);
-    if (nbVisible()) gain('nb', 'صفحة جديدة: ' + name);
-  }
-  const NBV = {sec:'fog', page:null}, DOT = '<i class="reddot pgdot"></i>';
+  const NBV = {sec:null, page:null}, DOT = '<i class="reddot pgdot"></i>';
   function nbHomeRender(){
     nbEnsure(); NBV.page = null;
     const book = $('nbBook'), tabs = NB_SECS.map(([k, n]) => `<button class="nbtab" data-sec="${k}" aria-pressed="${NBV.sec === k}">${n}${NB.some(p => p.sec === k && nbNew(p)) ? '<i class="reddot"></i>' : ''}</button>`).join('');
     const items = NB.filter(p => p.sec === NBV.sec).map(p => {
-      const o = p.open(), nm = o ? p.t : '؟؟؟', sub = !o ? p.when : p.tale == null ? '' : tales.bought[p.id] ? 'اتعملت' : ar(p.price) + ' حبّة';
+      const o = p.open(), nm = o ? p.t : '؟؟؟', sub = !o ? p.when : '';
       return `<button class="nbitem${o ? '' : ' locked'}" data-pg="${p.id}"><b>${nm}</b><small>${sub}</small>${nbNew(p) ? '<i class="reddot"></i>' : ''}</button>`;
     }).join('');
-    const reg = NB.filter(p => p.tale == null), n = reg.filter(p => p.open()).length;
+    const n = NB.filter(p => p.open()).length;
     book.className = 'nbbook';
-    book.innerHTML = `<h2>الدفتر القديم (${ar(n)} من ${ar(reg.length)})</h2><div class="nbtabs">${tabs}</div>${NBV.sec === 'tales' ? `<span class="nbblank" style="display:block">معاك ${ar(balance())} حبّة بُن</span>` : ''}${items}`;
+    book.innerHTML = `<h2>الدفتر (${ar(n)} من ${ar(NB.length)})</h2><div class="nbtabs">${tabs}</div>${items}`;
     book.querySelectorAll('.nbtab').forEach(b => b.addEventListener('click', () => { NBV.sec = b.dataset.sec; nbHomeRender(); }));
     book.querySelectorAll('.nbitem').forEach(b => b.addEventListener('click', () => nbPageRender(b.dataset.pg)));
   }
@@ -3522,65 +2905,37 @@ const SP = (function(){
     if (!p.open()){
       book.innerHTML = `<h2>؟؟؟</h2><div class="nbbig">؟؟؟</div><div class="nbblank">الصفحة دي لسه مقفولة: ${p.when}.</div>`; return;
     }
-    if (p.tale != null) return nbTaleRender(p);
     const keys = nbKeys(p), fresh = new Set(keys.filter(k => !nbSeen[k]));
-    const rev = p.art ? (p.rev || p.open)() : false;
-    let h = p.torn ? '<div class="nbtear"></div>' : '';
-    h += `<h2>${p.t}</h2>`;
-    if (p.art) h += '<div class="nbart' + (rev ? '' : ' sil') + '" id="nbArt"></div>';
+    let h = `<h2>${p.t}</h2>`;
     const hint = ch => CHAPTERS.find(c => c.id === ch).boss.hint;
-    if (p.frag){
-      h += p.parts.map((x, i) => x.ok() ? `<div class="nbfragw${fresh.has(p.id + ':' + x.k) ? ' nbfresh' : ''}">${fresh.has(p.id + ':' + x.k) ? DOT : ''}<div class="nbfrag k${i + 1}"><span class="nbsaber">${x.x}</span><small>${ar(x.n)} نجوم</small></div></div>` : `<div class="nbfragw"><div class="nbfrag k${i + 1} locked">؟؟؟<br><small>${x.n === 12 ? 'كل النجوم (١٢)' : ar(x.n) + ' نجوم'}</small></div></div>`).join('');
-    } else {
+    {
       h += p.parts.filter(x => !x.ok || x.ok()).map(x => {
         const f = fresh.has(p.id + ':' + x.k) ? ' nbfresh' : '', d = f ? DOT : '';
         if (x.w === 'weak') return `<div class="nbweak${f}">${d}<b>نقطة ضعفه${x.h ? ' (' + x.h + ')' : ''}:</b> ${hint(x.ch || p.ch)}</div>`;
-        const cl = {saber:'nbsaber', pencil:'nbpencil', ghq:'nbghq', text:'nbtext'}[x.w];
+        const cl = {hand:'nbhand', pencil:'nbpencil', quote:'nbquote', text:'nbtext'}[x.w];
         return `<span class="${cl}${f}">${d}${x.h ? '<b>' + x.h + ':</b> ' : ''}${x.x}</span>`;
       }).join('');
     }
     book.innerHTML = h;
-    if (p.art){ const c = document.createElement('canvas'); c.width = 440; c.height = 260; try { SP.ghoul(c.getContext("2d"), 440, 260, 0, 1, 130, p.art); } catch(e){ console.error("nbart", e.message); } $('nbArt').appendChild(c); }
     keys.forEach(k => { nbSeen[k] = 1; }); store.put('fawwa2-nb-seen', nbSeen);
   }
-  function nbTaleRender(p){
-    const book = $('nbBook'), bought = tales.bought[p.id], keys = nbKeys(p), fresh = keys.some(k => !nbSeen[k]), bal = balance();
-    let h = `<h2>${p.n}</h2>${fresh ? DOT : ''}<span class="nbtext nbtq">${p.t}</span>`;
-    if (bought){
-      h += `<span class="nbq">&nbsp;</span><span class="nbpencil${p.fresh ? ' nbpour' : ''}">${p.x}</span><span class="nbnote">— عم سيد</span><span class="nbq">&nbsp;</span><button class="nbbuy done" disabled><b>✓ اتعملت</b><small>اتصرف ${ar(bought)} حبّة</small></button>`;
-    } else {
-      const chain = taleChain(p), prev = p.tale ? NB.find(x => x.tale === p.tale - 1) : null;
-      const sub = !chain ? `اسمع ${prev.n} الأول` : bal < p.price ? `ناقصك ${ar(p.price - bal)} حبّة · معاك ${ar(bal)}` : `${ar(p.price)} حبّة · معاك ${ar(bal)}`;
-      h += `<span class="nbq">عم سيد بيحكي لما تعمله فنجان.</span><span class="nbq">&nbsp;</span><button class="nbbuy${chain && bal >= p.price ? '' : ' off'}" id="nbBuy" ${chain && bal >= p.price ? '' : 'disabled'}><b>اعمل لعم سيد فنجان</b><small>${sub}</small></button>`;
-    }
-    p.fresh = false;
-    book.className = 'nbbook nbpg'; book.innerHTML = h;
-    const b = $('nbBuy'); if (b) b.addEventListener('click', () => buyTale(p.id));
-    keys.forEach(k => { nbSeen[k] = 1; }); store.put('fawwa2-nb-seen', nbSeen);
-  }
-  function buyTale(id){
-    const p = NB.find(x => x.id === id); nbEnsure();
-    if (!p || p.tale == null || tales.bought[id] || !taleChain(p) || balance() < p.price) return;
-    tales.bought[id] = p.price; store.put('fawwa2-tales', tales);
-    p.fresh = true; vib(20);
-    syncHeader('nbScreen'); nbPageRender(id); renderNbBtn();
-  }
-  function openNb(){ nbEnsure(); NBV.sec = NBV.sec || 'fog'; nbHomeRender(); show('nbScreen'); }
+  function openNb(){ nbEnsure(); NBV.sec = NBV.sec || (NB_SECS[0] || [])[0] || null; nbHomeRender(); show('nbScreen'); }
   function openVault(){
     $('chartBox').innerHTML = chartHTML();
     const acc = prof.answered ? Math.round(prof.right/prof.answered*100) : 0;
     const cells = [
       [ar(prof.games), 'جولات'], [ar(acc) + '٪', 'الدقة'],
-      [ar(totalStars()) + ' من ' + ar(MAIN.length*3), 'نجوم القصة'], [ar(prof.bosses), 'غيلان'],
-      [ar(prof.bestCombo), 'أطول كومبو'], [ar(getBest('classic')), 'أحسن فنجان'],
+      [ar(prof.right), 'إجابات صح'], [ar(getBest('quick')), 'أحسن ' + MODES.quick.name],
+      [ar(prof.bestCombo), 'أطول كومبو'], [ar(getBest('classic')), 'أحسن ' + MODES.classic.name],
       [ar(getBest('surv')), 'أحسن ٣ أرواح'], [ar(prof.streak), 'أيام التحدي']
     ];
     $('vaultStats').innerHTML = cells.map(c => `<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
-    $('skinHead').textContent = `ألوان اللعبة (كسبت ${ar(prof.beans)} حبّة بُن)`;
+    $('skinHead').hidden = $('skins').hidden = !SKINS_ON;
+    $('skinHead').textContent = `ألوان اللعبة (كسبت ${ar(prof.bytes)} بايت)`;
     $('skins').innerHTML = SKINS.map(x => {
-      const open = prof.beans >= x[2];
-      return `<button class="skin" data-skin="${x[0]}" aria-pressed="${skin === x[0]}" ${open ? '' : 'disabled'} style="background:${x[3]};color:${x[0]==='milk'?'#24150b':'#fff8ee'}">
-        <b style="color:${x[4]}">${x[1]}</b><small>${open ? (skin === x[0] ? 'شغال' : 'البسه') : ar(x[2]) + ' حبّة'}</small></button>`;
+      const open = prof.bytes >= x[2];
+      return `<button class="skin" data-skin="${x[0]}" aria-pressed="${skin === x[0]}" ${open ? '' : 'disabled'} style="background:${x[3]};color:${x[0]==='day'?'#24150b':'#fff8ee'}">
+        <b style="color:${x[4]}">${x[1]}</b><small>${open ? (skin === x[0] ? 'شغال' : 'البسه') : ar(x[2]) + ' بايت'}</small></button>`;
     }).join('');
     document.querySelectorAll('.skin').forEach(b => b.addEventListener('click', () => { applySkin(b.dataset.skin); openVault(); }));
     const got = ACH.filter(a => ach[a[0]]).length;
@@ -3592,7 +2947,7 @@ const SP = (function(){
   function updateDailySub(){ const b = getBest('daily'); $('dailySub').textContent = b ? `رقمك النهارده ${ar(b)}` : 'نفس الأسئلة للكل'; }
   function setMode(m){
     if (!MODES[m] || m === 'story' || m === 'tut') m = 'classic';
-    mode = m; store.set('fawwa2-mode', m);
+    mode = m; store.set('fawwa2-mode', m); if (CUR === 'startScreen') syncHeader(CUR);
     document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
     $('startBtn').textContent = 'العب ' + MODES[m].name;
   }
@@ -3610,7 +2965,7 @@ const SP = (function(){
   $('againBtn').addEventListener('click', () => { if (mode === 'story') start(retryCp ? {cp: retryCp} : {}); else start(); });
   $('againAlt').addEventListener('click', () => { retryCp = null; start(); });
   $('menuBtn').addEventListener('click', () => { $('bar').style.width = '100%'; if (mode === 'story') show('mapScreen'); else { const t = mode === 'tut' && TUTFROM; TUTFROM = null; setMode(store.get('fawwa2-mode') || 'classic'); show(t || 'startScreen'); } });
-  $('storyHero').addEventListener('click', () => { sfx('tick'); blink(() => show('mapScreen')); });
+  $('storyHero').addEventListener('click', () => { sfx('tick'); if (!STORY_ON) return toast('القصة الجديدة جاية قريب'); blink(() => show('mapScreen')); });
   $('nextGo').addEventListener('click', () => { sfx('tick'); nextGo && nextGo(); });
   $('nextSkip').addEventListener('click', () => { store.set('fawwa2-tut','1'); renderNext(); toast('تمام، التدريب موجود في «إزاي تلعب»'); });
   $('mapBack').addEventListener('click', () => { setMode(store.get('fawwa2-mode') || 'classic'); show('startScreen'); });
@@ -3621,14 +2976,13 @@ const SP = (function(){
   $('vaultBack').addEventListener('click', () => goBack('vaultScreen'));
   $('nbBtn').addEventListener('click', openNb);
   $('nbBack').addEventListener('click', () => { if (NBV.page){ nbHomeRender(); } else { renderNbBtn(); goBack('nbScreen'); } });
-  $('vaultPrologue').addEventListener('click', () => prologue('vault'));
   $('scenesBtn').addEventListener('click', openScenes);
   $('scenesBack').addEventListener('click', () => show('mapScreen'));
   $('guideBtn').addEventListener('click', () => show('guideScreen'));
   $('guideBack').addEventListener('click', () => goBack('guideScreen'));
   $('guideTut').addEventListener('click', startTut);
   $('welTut').addEventListener('click', startTut);
-  $('welSkip').addEventListener('click', () => { store.set('fawwa2-tut','1'); playChapter(CHAPTERS[0]); });
+  $('welSkip').addEventListener('click', () => { store.set('fawwa2-tut','1'); show('startScreen'); });
   $('welGuide').addEventListener('click', () => show('guideScreen'));
   $('duelGo').addEventListener('click', duelStart);
   $('duelBack').addEventListener('click', () => show('startScreen'));
@@ -3669,7 +3023,8 @@ const SP = (function(){
   $('bkFile').addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
     let txt = ''; try { txt = await f.text(); } catch(err){}
-    if (importSave(txt) === 'ok'){ toast('اتسترجع تقدمك'); openSettings(); } else toast('الملف ده مش نسخة من تقدم اللعبة');
+    const r = importSave(txt);
+    if (r === 'ok'){ toast('اتسترجع تقدمك'); openSettings(); } else if (r === 'old') toast('النسخة دي من إصدار قديم من اللعبة، ومش هتتحمّل.'); else toast('الملف ده مش نسخة من تقدم اللعبة');
   });
   $('resetBtn').addEventListener('click', () => { $('resetConfirm').hidden = false; $('resetBtn').hidden = true; });
   $('resetNo').addEventListener('click', () => { $('resetConfirm').hidden = true; $('resetBtn').hidden = false; });
@@ -3724,12 +3079,12 @@ const SP = (function(){
   fxResize(); bgResize(); applySettings();
   $('verTag').textContent = 'النسخة ' + ar(VERSION);
   setMode(store.get('fawwa2-mode') || 'classic');
-  applySkin(SKINS.some(x => x[0] === skin && prof.beans >= x[2]) ? skin : 'espresso');
+  applySkin(SKINS_ON && SKINS.some(x => x[0] === skin && prof.bytes >= x[2]) ? skin : 'base');
   try { const nm = JSON.parse(store.get('fawwa2-duel-names')); if (nm){ $('p1').value = nm[0]; $('p2').value = nm[1]; } } catch(e){}
   show('startScreen');
   setSaveStatus('checking');
-  cloudInit().then(() => { if (!store.get('fawwa2-intro') && $('cine').hidden && !(st && (st.running || st.starting))) prologue(); });
-  setTimeout(() => { if (!store.get('fawwa2-intro') && $('cine').hidden && !(st && (st.running || st.starting)) && CL.status !== 'checking') prologue(); }, 50);
+  cloudInit().then(firstVisit);
+  setTimeout(() => { if (CL.status !== 'checking') firstVisit(); }, 50);
 })();
 
 </script>
