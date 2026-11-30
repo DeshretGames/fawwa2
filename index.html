@@ -281,7 +281,7 @@ body.locked .app,body.locked #cine{pointer-events:none}
 .pause-ov h2{font-family:var(--display);font-weight:400;font-size:2.6rem;color:var(--accent);margin:0}
 .pause-ov p{color:var(--muted);margin:0}
 .pause-ov .col{display:flex;flex-direction:column;gap:10px;width:min(260px,100%)}
-.hp{display:flex;flex-direction:column;gap:4px;margin-top:-8px}
+.hp{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .hp .track{height:12px;border-radius:99px;background:var(--tile);border:1px solid var(--boss);overflow:hidden}
 .hp .track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hpa),var(--boss),#ff5ad2);transition:width .25s}
 .hp small{color:var(--boss);font-weight:700;font-size:.8rem;text-align:center}
@@ -981,8 +981,9 @@ const SP = (function(){
 (function(){
   const $ = id => document.getElementById(id);
   document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar');
-  const VERSION = 31;
+  const VERSION = 32;
   const CHANGELOG = [
+    [32, 'بعد التدريب بترجع على الرئيسية، ومسافة أوضح فوق شريط القفل، وألقاب جديدة في آخر الجولة.'],
     [31, 'بداية جديدة: التقدم القديم اتمسح، والقصة القديمة اتشالت عشان القصة الجديدة جاية قريب. العملة بقت «بايت»، والمستويات والأوضاع ليها أسامي جديدة.'],
     [30, 'قسم جديد في الدفتر اسمه «حكايات البوفيه»: اعمل لعم سيد فنجان بحبّات البُن واسمع حكاياته عن عم صابر. الحبّات اللي بتصرفها مبتنزّلش مستواك ولا بتقفل ألوانك.'],
     [29, 'ألوان أوضح في الضوء: نص أنصع، وحدود وأزرار بتبان حتى في الشمس، والإجابة الصح بتتوهج لحظة.'],
@@ -2446,10 +2447,10 @@ const SP = (function(){
     const s = st.score, k = MODES[mode].rankK;
     const ranks = [
       [0,'لسه بتسخّن','الجولة الجاية أحسن.'],
-      [150,'بدأت تفتّح','دماغك بدأت تشتغل.'],
-      [350,'صاحي وفايق','دماغك شغالة كويس النهارده.'],
+      [150,'ماشي صح','دماغك بدأت تشتغل.'],
+      [350,'إيدك خفيفة','دماغك شغالة كويس النهارده.'],
       [600,'شغال على الآخر','تركيزك عالي جدا.'],
-      [900,'أسطورة الصحيان','مفيش نوم في الأفق خالص.']
+      [900,'محدش يوقفك','ولا قفل يقف قدامك.']
     ];
     const r = ranks.filter(x => s >= x[0]*k).pop();
     let note = r[2], record = false;
@@ -2532,7 +2533,7 @@ const SP = (function(){
     musicScene('menu', {set:0});
     const first = STORY_ON && MAIN.find(c => !story.stars[c.id]);
     if (first && first.id === 1) playChapter(first);
-    else blink(() => { const t = TUTFROM; TUTFROM = null; setMode(store.get('fawwa2-mode') || 'classic'); show(t || 'startScreen'); });
+    else blink(() => { TUTFROM = null; setMode(store.get('fawwa2-mode') || 'classic'); show('startScreen'); });
   }
 
   /* ================= STORY ================= */
