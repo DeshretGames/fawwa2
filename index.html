@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>فوّق! لعبة تصحّيك في الشغل</title>
-<meta name="description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
+<title>فوّق! لعبة تركيز سريعة في الشغل</title>
+<meta name="description" content="فوّق! لعبة عربية سريعة بتشغّل دماغك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
 <meta name="author" content="Deshret Games">
 <meta property="og:site_name" content="Deshret Games">
 <meta name="theme-color" content="#120b08">
 <meta name="color-scheme" content="dark light">
-<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="فوّق!"><meta property="og:description" content="فوّق! لعبة عربية سريعة بتصحّيك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="فوّق!"><meta property="og:description" content="فوّق! لعبة عربية سريعة بتشغّل دماغك في الشغل: ألوان وحساب وذاكرة وسرعة رد فعل.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1410'/%3E%3Cpath d='M18 34h28v6a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z' fill='%23f2a93b'/%3E%3Cpath d='M46 36h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23f2a93b' stroke-width='3'/%3E%3Cpath d='M26 12c-4 5 4 7 0 13M36 12c-4 5 4 7 0 13' fill='none' stroke='%23b06cff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* fonts: SIL Open Font License 1.1 (Lalezar, Readex Pro) */
@@ -640,7 +640,7 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
     </section>
 
     <section class="screen" id="endScreen" hidden>
-      <p id="endTitle">خلص الفحص</p>
+      <p id="endTitle">الوقت خلص</p>
       <div class="big" id="finalScore">٠</div>
       <div class="rank" id="rank"></div>
       <p id="endNote"></p>
@@ -709,8 +709,8 @@ body,.card,.stat,.cup,.answers button,.mode{transition:background-color .5s,bord
 
     <section class="screen" id="duelScreen" hidden>
       <h2>مين هيلعب؟</h2>
-      <p>٣٠ ثانية لكل واحد على نفس الأسئلة. الأعلى نقط يكسب.</p>
-      <div class="field"><label for="p1">اللاعب الأول</label><input id="p1" maxlength="14" value="عبدالرحمن"></div>
+      <p>٣٠ ثانية لكل واحد على نفس الأسئلة. اللي يجيب نقط أكتر يكسب.</p>
+      <div class="field"><label for="p1">اللاعب الأول</label><input id="p1" maxlength="14" value="أنا"></div>
       <div class="field"><label for="p2">اللاعب التاني</label><input id="p2" maxlength="14" value="زميلي"></div>
       <div class="row"><button class="btn" id="duelGo">ابدأ الماتش</button><button class="ghost" id="duelBack">رجوع</button></div>
     </section>
@@ -981,8 +981,9 @@ const SP = (function(){
 (function(){
   const $ = id => document.getElementById(id);
   document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar');
-  const VERSION = 32;
+  const VERSION = 33;
   const CHANGELOG = [
+    [33, 'كلام أوضح وأقرب للعب في آخر الجولة والنصايح والإنجازات والمهمات.'],
     [32, 'بعد التدريب بترجع على الرئيسية، ومسافة أوضح فوق شريط القفل، وألقاب جديدة في آخر الجولة.'],
     [31, 'بداية جديدة: التقدم القديم اتمسح، والقصة القديمة اتشالت عشان القصة الجديدة جاية قريب. العملة بقت «بايت»، والمستويات والأوضاع ليها أسامي جديدة.'],
     [30, 'قسم جديد في الدفتر اسمه «حكايات البوفيه»: اعمل لعم سيد فنجان بحبّات البُن واسمع حكاياته عن عم صابر. الحبّات اللي بتصرفها مبتنزّلش مستواك ولا بتقفل ألوانك.'],
@@ -1023,9 +1024,9 @@ const SP = (function(){
     {n:'أخضر', c:'var(--green)'},{n:'أصفر', c:'var(--yellow)'}
   ];
   const MODES = {
-    daily:  {time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'خلص تحدي النهارده', name:'تحدي النهارده'},
-    classic:{time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'خلص الفحص', name:'فحص كامل'},
-    quick:  {time:20, plus:1,   minus:4, lvl0:2, rankK:.6, over:'خلص الفحص السريع', name:'فحص سريع'},
+    daily:  {time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'خلّصت تحدي النهارده', name:'تحدي النهارده'},
+    classic:{time:40, plus:1.5, minus:3, lvl0:0, rankK:1, over:'الوقت خلص', name:'فحص كامل'},
+    quick:  {time:20, plus:1,   minus:4, lvl0:2, rankK:.6, over:'الوقت خلص', name:'فحص سريع'},
     surv:   {lives:3,           lvl0:0, rankK:1, over:'الأرواح خلصت', name:'٣ أرواح'},
     duel:   {time:30, plus:1.5, minus:3, lvl0:0, rankK:.75, over:'', name:'اتنين على موبايل واحد'},
     story:  {time:40, plus:0,   minus:3, lvl0:0, rankK:1, over:'', name:'طور القصة'},
@@ -1080,22 +1081,22 @@ const SP = (function(){
     {done:true, coach:['انت جاهز!','كده عرفت كل حاجة. يلا على أول جولة. ولو نسيت حاجة، هتلاقي «إزاي تلعب» في الصفحة الرئيسية.']}
   ];
   const ACH = [
-    ['tut','أول خطوة','خلّص التدريب'],
-    ['first','أول فحص','العب أول جولة'],
-    ['fever','ولّعت','ادخل وضع النار'],
-    ['combo25','نار مستمرة','كومبو ٢٥ ورا بعض'],
-    ['perfect','من غير غلطة','١٥ إجابة أو أكتر ودقة ١٠٠٪'],
-    ['reflex','إيد سريعة','رد فعل أسرع من ٠٫٣ ثانية'],
-    ['memory6','ذاكرة فيل','كرر ترتيب من ٦ ألوان'],
-    ['s500','نص ألف','٥٠٠ نقطة في جولة'],
-    ['s1000','الألفية','١٠٠٠ نقطة في جولة'],
-    ['surv30','بسبع أرواح','٣٠ صح في وضع الأرواح'],
-    ['streak3','مواظب','تحدي النهارده ٣ أيام ورا بعض'],
-    ['games20','مدمن فحص','العب ٢٠ جولة'],
-    ['golden','إيد دهب','جاوب ٥ أسئلة دهب صح'],
-    ['bonus5','ملك الوقت','اكسب ٥ أسئلة وقت'],
-    ['duel','ماتش ودّي','العب أول ماتش اتنين'],
-    ['missions','يوم كامل','اخلص مهمات يوم كامل']
+    ['tut','أول خطوة','خلّصت التدريب'],
+    ['first','أول فحص','لعبت أول جولة'],
+    ['fever','ولّعت','دخلت وضع النار'],
+    ['combo25','نار مش بتطفي','عملت كومبو ٢٥'],
+    ['perfect','من غير غلطة','جاوبت ١٥ صح أو أكتر من غير غلطة'],
+    ['reflex','إيد سريعة','رديت في أقل من ٠٫٣ ثانية'],
+    ['memory6','ذاكرة فيل','كررت ترتيب من ٦ ألوان'],
+    ['s500','نص ألف','جبت ٥٠٠ نقطة في جولة'],
+    ['s1000','الألفية','جبت ١٠٠٠ نقطة في جولة'],
+    ['surv30','بسبع أرواح','جاوبت ٣٠ صح في ٣ أرواح'],
+    ['streak3','مواظب','لعبت تحدي النهارده ٣ أيام ورا بعض'],
+    ['games20','مدمن فحص','لعبت ٢٠ جولة'],
+    ['golden','إيد دهب','جاوبت ٥ أسئلة دهب صح'],
+    ['bonus5','ملك الوقت','كسبت ٥ أسئلة وقت'],
+    ['duel','ماتش ودّي','لعبت أول ماتش اتنين'],
+    ['missions','يوم كامل','خلّصت كل مهمات يوم']
   ];
   /* Color skins [id, name, price in lifetime bytes, bg, accent]. The picker stays hidden until FW-C09 builds the new looks */
   const SKINS_ON = false;
@@ -1749,7 +1750,7 @@ const SP = (function(){
     $('misSum').textContent = `خلصت ${ar(ML.filter(it => it.done).length)} من ${ar(ML.length)} ◂`;
     $('missions').innerHTML = ML.map(it => {
       const def = MISSIONS.find(x => x.id === it.id);
-      return `<li class="${it.done ? 'done' : ''}"><span>${def.t}</span><small>${it.done ? 'خلصت' : ar(it.p) + ' من ' + ar(def.g)} · +${ar(def.r)}</small><i style="width:${Math.round(it.p/def.g*100)}%"></i></li>`;
+      return `<li class="${it.done ? 'done' : ''}"><span>${def.t}</span><small>${it.done ? 'خلصت' : ar(it.p) + ' من ' + ar(def.g)} · ${ar(def.r)} بايت</small><i style="width:${Math.round(it.p/def.g*100)}%"></i></li>`;
     }).join('');
   }
 
@@ -1924,7 +1925,7 @@ const SP = (function(){
     const urge = st.running && ((st.wrongStreak || 0) >= 2 || (st.fight && !st.fight.won && st.time <= 8));
     st.powers.forEach((p, i) => { h += `<button id="pw${i}" data-i="${i}"${urge ? ' class="urge"' : ''}><b>${POW[p][0]}</b><small>${POW[p][1]}</small></button>`; });
     const n = st.combo % 8, full = st.powers.length >= 3;
-    const prog = full ? 'القدرات ممتلئة' : `القدرة الجاية: ${ar(n)} من ٨`;
+    const prog = full ? 'القدرات مليانة' : `القدرة الجاية: ${ar(n)} من ٨`;
     box.innerHTML = (h ? `<div class="pw-row">${h}</div>` : '') + `<div class="pw-prog"><span>${prog}</span><i style="width:${full ? 100 : n/8*100}%"></i></div>`;
     box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => usePower(+b.dataset.i)));
   }
@@ -2429,11 +2430,11 @@ const SP = (function(){
     let weak = null;
     for (const [t, v] of Object.entries(st.by)){ if (v.n < 2 || !TYPE_TIPS[t]) continue; const a = v.ok/v.n; if (a < 1 && (!weak || a < weak.a)) weak = {t, a}; }
     const avg = st.rts.length ? st.rts.reduce((a,b)=>a+b,0)/st.rts.length/1000 : 0;
-    if (total < 4) return 'الجولة كانت قصيرة جدا. العب جولة كاملة وشوف رقمك.';
+    if (total < 4) return 'الجولة قصيرة أوي. كمّلها للآخر وشوف رقمك.';
     if (weak && weak.a < .7) return TYPE_TIPS[weak.t];
-    if (acc < .7) return 'كل غلطة بتاكل من وقتك. بالراحة شوية، الصح أهم من السرعة، ومحدش بيسابقك.';
-    if (acc >= .95 && st.right >= 10) return avg > 1.2 ? 'ولا غلطة تقريبا. الخطوة الجاية: زوّد سرعتك، الإجابة في أقل من ثانية بتديك ٥ نقط زيادة.' : 'دقيق وسريع. لو كنت كده في الشغل كانوا رقّوك من زمان. حافظ على الكومبو.';
-    if (st.powers.length >= 2) return 'خلصت الجولة ومعاك قدرات ما استخدمتهاش. دي مش فلوس عشان تحوّشها، والقدرات مش بتتنقل للجولة الجاية.';
+    if (acc < .7) return 'غلطت كتير. هدّي شوية، الغلطة بتاكل من وقتك.';
+    if (acc >= .95 && st.right >= 10) return avg > 1.2 ? 'مفيش غلط تقريبا. جاوب أسرع، أقل من ثانية بتديك ٥ نقط زيادة.' : 'سريع ومظبوط. حافظ على الكومبو بقى.';
+    if (st.powers.length >= 2) return 'خلّصت ومعاك قدرات ما استخدمتهاش. استخدمها، مش بتتنقل للجولة الجاية.';
     if (avg > 2) return 'إجاباتك صح بس بطيئة شوية. الإجابة في أقل من ثانية بتديك ٥ نقط زيادة.';
     if (weak) return TYPE_TIPS[weak.t];
     return 'مستوى حلو. جرّب تكسر رقمك، وركّز في الكومبو.';
@@ -2449,12 +2450,12 @@ const SP = (function(){
       [0,'لسه بتسخّن','الجولة الجاية أحسن.'],
       [150,'ماشي صح','دماغك بدأت تشتغل.'],
       [350,'إيدك خفيفة','دماغك شغالة كويس النهارده.'],
-      [600,'شغال على الآخر','تركيزك عالي جدا.'],
-      [900,'محدش يوقفك','ولا قفل يقف قدامك.']
+      [600,'شغال على الآخر','جامد فعلا.'],
+      [900,'محدش قدك','عاش كده.']
     ];
     const r = ranks.filter(x => s >= x[0]*k).pop();
     let note = r[2], record = false;
-    if (s > getBest(mode) && s > 0){ store.set(bestKey(mode), s); record = true; note += ' ورقم قياسي جديد.'; }
+    if (s > getBest(mode) && s > 0){ store.set(bestKey(mode), s); record = true; note += ' رقم قياسي جديد!'; }
     if (mode === 'daily'){
       const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
       if (prof.lastDaily !== today){ prof.streak = prof.lastDaily === dayKey(y) ? prof.streak + 1 : 1; prof.lastDaily = today; }
@@ -2861,7 +2862,7 @@ const SP = (function(){
     const area = `${P},${H-P} ${line} ${pts[pts.length-1][0].toFixed(1)},${H-P}`;
     const avg = a => a.reduce((x,y) => x + y.s, 0)/a.length;
     let trend = '';
-    if (h.length >= 6){ const d = avg(h.slice(-3)) - avg(h.slice(0,3)); trend = d > 30 ? 'تركيزك بيتحسن، كمّل كده.' : d < -30 ? 'نتايجك نزلت شوية، يمكن محتاج تنام بدري.' : 'مستواك ثابت تقريبا.'; }
+    if (h.length >= 6){ const d = avg(h.slice(-3)) - avg(h.slice(0,3)); trend = d > 30 ? 'تركيزك بيتحسن، كمّل كده.' : d < -30 ? 'نتايجك نزلت شوية آخر كام جولة.' : 'مستواك ثابت تقريبا.'; }
     return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="نتايج آخر ${h.length} جولات">
       <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" class="axis"/>
       <polygon points="${area}" class="area"/><polyline points="${line}" class="ln"/>
